@@ -115,6 +115,10 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
 .site-footer ul{margin-top:.4rem}
 .site-footer nav a{display:inline-block;padding:.3rem 0;text-decoration-color:transparent}
 .site-footer nav a:hover{text-decoration-color:currentColor}
+.count-change{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.site-footer .count-change{padding:.3rem 0;text-decoration-color:transparent}
+.site-footer .count-change:hover{text-decoration-color:currentColor}
+@media(scripting:none){.count-change{display:none}}
 .legal-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1.5rem;border-top:.125rem solid var(--line);padding-top:1rem}
 
 /* Imprint, privacy, 404: title on the left, text on the right */
@@ -128,8 +132,20 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
 .legal ul{list-style:disc;padding-left:1.2em;margin-block:.75rem}
 :lang(de) .legal{hyphens:auto;hyphenate-limit-chars:10 4 4}
 
+/* The question about counting visits (consent.js), a note card at the lower edge */
+.consent{position:fixed;z-index:2;left:calc(var(--edge)*2);bottom:calc(var(--edge)*2);width:min(27rem,100vw - var(--edge)*4);background:var(--pill);border-radius:1.5rem;padding:1.4rem 1.5rem 1.5rem;box-shadow:0 1rem 3rem #0005;font-size:1rem;line-height:1.42}
+.consent:focus{outline:none}
+.consent.aside{visibility:hidden}
+/* While it is open, the page scrolls far enough for the imprint and the privacy policy to stay reachable above it */
+body:has(.consent:not([hidden])) .site-footer{padding-bottom:14rem}
+.consent h2{font-size:1.25rem;line-height:1.35;letter-spacing:0;font-weight:700;margin-bottom:.25rem}
+.consent div{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.consent .btn{flex:1 1 auto;border:0;padding:.8em 1em;font-size:1rem;cursor:pointer}
+.consent [aria-pressed=true]::before{content:"✓";margin-right:.45em}
+
 /* Pictures and cards rise into place while scrolling, without a script */
 @media(prefers-reduced-motion:no-preference){
+  .consent{transition:opacity .35s,translate .45s;@starting-style{opacity:0;translate:0 .75rem}}
   @supports(animation-timeline:view()){
     .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
     @keyframes rise{from{transform:translateY(7rem)}}
@@ -166,6 +182,7 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
   .faq,.legal{grid-template-columns:1fr}
   .legal{padding-top:2.5rem}
   .site-footer{grid-template-columns:1fr 1fr;padding-top:5rem}
+  body:has(.consent:not([hidden])) .site-footer{padding-bottom:20rem}
 }
 @media(max-width:389px){
   .pill{padding-left:.8rem;padding-right:.2rem}
@@ -180,7 +197,7 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
   html{font-size:11px;background:none}
   body{display:block}
   .site-header{position:static}
-  .site-header nav,.site-header .btn,.menu-toggle,.skip,.site-footer nav:not(.legal-links){display:none}
+  .site-header nav,.site-header .btn,.menu-toggle,.skip,.consent,.count-change,.site-footer nav:not(.legal-links){display:none}
   .pill,.sheet,.stack>.sheet{position:static;background:none;color:#000;padding:0;overflow:visible}
   .sheet,.plain,.site-footer{padding-block:1.5rem;border-top:1px solid #0003;border-radius:0}
   .rise{animation:none}

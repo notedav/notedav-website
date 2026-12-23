@@ -21,6 +21,12 @@ done
 for f in dist/*.html; do grep -q 'class="site-header"' "$f" && grep -q 'class="site-footer"' "$f" || fail "header or footer is missing in $f"; done
 # The button for day and night, and its script before the page is painted
 for f in dist/*.html; do sed '/<\/head>/q' "$f" | grep -qE '<script src="/_astro/theme\.[^"]+"></script>' && grep -q 'class="theme"' "$f" || fail "button for day and night is missing in $f"; done
+# The question about counting visits is on every page, hidden until consent.js shows it, and nothing counts before a yes
+for f in dist/*.html; do
+  grep -qE '<section class="consent"[^>]* hidden' "$f" && grep -q 'data-count="yes"' "$f" && grep -q 'data-count="no"' "$f" && grep -q 'src="/_astro/consent\.' "$f" || fail "question about counting is missing in $f"
+  grep -q 'stats\.hzwd\.xyz/script' "$f" && fail "counting script without a question in $f"
+done
+[ "$(grep -oE "(script|connect)-src 'self' https://stats\.hzwd\.xyz;" nginx.conf | wc -l)" = 2 ] || fail "CSP blocks the counting script or its reports"
 # Both fonts are in the build, the one of the site is preloaded
 [ "$(ls dist/_astro/fonts/*.woff2 | wc -l)" = 2 ] || fail "fonts are missing in dist/_astro/fonts"
 grep -q 'rel="preload" href="/_astro/fonts/' dist/index.html || fail "font is not preloaded"

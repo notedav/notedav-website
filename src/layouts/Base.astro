@@ -3,6 +3,8 @@ import '../styles/site.css';
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
+import consentJs from '../scripts/consent.js?url&no-inline';
 import themeJs from '../scripts/theme.js?url&no-inline';
 // Link preview from scripts/og.sh. In src/ instead of public/, so a new picture gets a new address (chats remember pictures by address)
 import ogImage from '../assets/og.png';
@@ -62,7 +64,9 @@ const de = lang === 'de';
 <a class="skip" href="#main">{de ? 'Direkt zum Inhalt' : 'Skip to content'}</a>
 <Header lang={lang} alternate={alternate} />
 <slot />
+<Consent lang={lang} />
 <Footer lang={lang} />
+<script type="module" is:inline src={consentJs}></script>
 <slot name="scripts" />
 <!--/email_off-->
 </body>

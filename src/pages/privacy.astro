@@ -13,9 +13,16 @@ import Base from '../layouts/Base.astro';
   Email: <a href="mailto:hello@notedav.com">hello@notedav.com</a></p>
 
   <h2>What this site does</h2>
-  <p>This is a static website. It sets no cookies, embeds nothing from other providers, loads no fonts from elsewhere, runs no counting script and builds no profiles.</p>
+  <p>This is a static website. It sets no cookies, embeds nothing from other providers, loads no fonts from elsewhere and builds no profiles. The only thing it loads from another address is the script for counting visits described below, and only if you say yes. I run that server myself, too.</p>
   <p>The note on the <a href="/hosting">hosted sync page</a> is encrypted in your browser only. What you type there never leaves your device and is not stored. The form for the list sends nothing either: it only opens your mail app with a prepared mail.</p>
   <p>If you switch between light and dark mode in the menu at the top, your browser remembers that choice in its local storage (localStorage, entry “theme”). It is not sent to me, and it is gone when you switch back to the setting of your device or delete the website data. This needs no consent (Section&nbsp;25&nbsp;(2)&nbsp;no.&nbsp;2&nbsp;TDDDG), because you ask for it by using the&nbsp;button.</p>
+
+  <h2 id="counting">Counting visits</h2>
+  <p>To see whether and how people find this site, I use the software Umami, <b>but only if you say yes</b>. A small card at the lower edge of the page asks you on your first visit. If you say no or don’t answer, the script is not loaded and nothing is counted. Umami runs on a server of my own in Germany; the data is not passed on to anyone and not combined with other data.</p>
+  <p>Only anonymous details are recorded: the page you open, the page you came from, browser, operating system, approximate screen size, language and the country. Your IP address is processed briefly to find out the country, but <b>not stored</b>. No cookies are set, and you are not recognised across devices.</p>
+  <p>Your browser remembers your answer in its local storage (entry “count” with “yes” or “no”), so the question does not come back on every page. That entry is strictly necessary for this (Section&nbsp;25&nbsp;(2)&nbsp;no.&nbsp;2&nbsp;TDDDG) and never leaves your device.</p>
+  <p>The legal basis for counting is your consent (Section&nbsp;25&nbsp;(1)&nbsp;TDDDG, Art.&nbsp;6&nbsp;(1)&nbsp;(a)&nbsp;GDPR). You can withdraw it at any time for the future: <button class="count-change" type="button">change your answer</button><noscript>without scripts nothing is counted anyway</noscript>.</p>
+  <p>The script comes from the address stats.hzwd.xyz. That address, too, is reached through the network of Cloudflare, as described under “Hosting and delivery”.</p>
 
   <h2>Hosting and delivery</h2>
   <p>This site runs on my own server at Hetzner Online GmbH, Industriestr.&nbsp;25, 91710 Gunzenhausen, Germany, and is delivered through the network of Cloudflare, Inc. (USA). Both process connection data, including your IP address, on my behalf under a contract pursuant to Art.&nbsp;28&nbsp;GDPR. The legal basis is Art.&nbsp;6&nbsp;(1)&nbsp;(f)&nbsp;GDPR; the legitimate interest is a working and secure website. Cloudflare shows me aggregated numbers, such as how often the site was opened and from which countries, without reference to individual visitors.</p>
