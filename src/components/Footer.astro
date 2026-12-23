@@ -18,5 +18,5 @@ const columns: [string, [string, string][]][] = [
     <p>{de ? 'Früher Simple Notes Sync. Aus\u00a0Bremen, quelloffen unter der AGPL.' : 'Formerly Simple Notes Sync. Made in\u00a0Bremen, open source under the AGPL.'}</p>
   </div>
   {columns.map(([title, links], i) => <nav aria-labelledby={`footer-${i}`}><b id={`footer-${i}`}>{title}</b><ul>{links.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></nav>)}
-  <nav class="legal-links" aria-label={t('Legal', 'Rechtliches')}><a href="/imprint" lang="en">Imprint</a><a href="/privacy" lang="en">Privacy</a><a href="/impressum" lang="de">Impressum</a><a href="/datenschutz" lang="de">Datenschutz</a></nav>
+  <nav class="legal-links" aria-label={t('Legal', 'Rechtliches')}><a href="/imprint" lang="en">Imprint</a><a href="/privacy" lang="en">Privacy</a><a href="/impressum" lang="de">Impressum</a><a href="/datenschutz" lang="de">Datenschutz</a><button class="count-change" type="button">{t('Counting visits', 'Besuchszählung')}</button></nav>
 </footer>

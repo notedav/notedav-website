@@ -1,0 +1,13 @@
+---
+// The question whether a visit may be counted (consent.js). The buttons say what happens, and both look the same.
+interface Props { lang?: 'en' | 'de' }
+const { lang = 'en' } = Astro.props;
+const t = lang === 'de'
+  ? { title: 'Darf ich Ihren Besuch zählen?', text: 'So sehe ich, welche Seiten gelesen werden. Ohne Cookies und nur auf meinem eigenen Server.', details: 'Einzelheiten', href: '/datenschutz#zaehlung', yes: 'Ja, Besuch zählen', no: 'Nein, nicht zählen' }
+  : { title: 'May I count your visit?', text: 'It shows me which pages people read. No cookies, and only on my own server.', details: 'Details', href: '/privacy#counting', yes: 'Yes, count my visit', no: 'No, don’t count' };
+---
+<section class="consent" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title">{t.title}</h2>
+  <p>{t.text} <a href={t.href}>{t.details}</a></p>
+  <div><button class="btn" type="button" data-count="yes">{t.yes}</button><button class="btn" type="button" data-count="no">{t.no}</button></div>
+</section>
