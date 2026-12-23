@@ -4,8 +4,13 @@ document.querySelectorAll('.stack>.sheet').forEach(s => measure.observe(s));
 
 // Going back with the tab key to a sheet that already lies under another one: the browser thinks the target is visible, because the sheet
 // is sticky. So scroll to its anchor, and in tall sheets as far down as the target needs to be on the screen
+// Coming back to the window focuses the same element once more. Nobody pressed a key then, so the page stays where it is
+let left;
+addEventListener('blur', () => { left = document.activeElement; });
 document.querySelector('.stack')?.addEventListener('focusin', ({ target }) => {
-  if (!target.matches(':focus-visible')) return;
+  const returned = target === left;
+  left = null;
+  if (returned || !target.matches(':focus-visible')) return;
   const sheet = target.closest('.sheet'), t = target.getBoundingClientRect();
   if (sheet.contains(document.elementFromPoint(t.x + t.width / 2, t.y + t.height / 2))) return;
   const header = document.querySelector('.site-header').offsetHeight, start = sheet.previousElementSibling?.getBoundingClientRect().bottom ?? sheet.parentElement.getBoundingClientRect().top;
