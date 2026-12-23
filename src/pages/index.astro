@@ -62,7 +62,7 @@ const structuredData = {
     <p class="lede">Free notes and checklists for Android, Windows and Linux. They work offline and without an&nbsp;account.</p>
     <div class="buttons"><a class="btn" href={play}>Google Play</a><a class="btn" href={fdroid}>F-Droid</a><a class="btn" href="#get">Windows and Linux</a></div>
     <a class="tip" href="/hosting#list"><b>Want sync, but no server?</b> I’ll run one for you, and your notes reach it encrypted. <u>Join the early access&nbsp;list</u></a>
-    <p class="small"><b>Formerly Simple Notes Sync.</b> <a href="#name">Only the name is&nbsp;new.</a></p>
+    <p class="small"><b>Formerly Simple Notes Sync.</b> <a href="#name">The stores still show the old&nbsp;name.</a></p>
   </div>
   <div class="wall" data-ui role="group" aria-label="Notes as they look in the app. You can tick the boxes.">
     {wall.map((column, c) => <div class={`column column-${c + 1}`}>{column.map((n, i) => (
@@ -176,7 +176,7 @@ const structuredData = {
   </div>
   <div>
     <p>I’m Fabian. I write the apps in Bremen, in my evenings, because I use them myself. Some people give a little on <a href={liberapay}>Liberapay</a>, and I’m grateful for every&nbsp;one.</p>
-    <p id="name"><b>Simple Notes Sync is now notedav.</b> Same apps, same developer, same notes. If you already have them, just update: there is nothing to&nbsp;move.</p>
+    <p id="name"><b>notedav is the new name of Simple Notes Sync.</b> The stores still show the old one, the new name comes with an update. Same apps, same developer, same notes: there is nothing to&nbsp;move.</p>
   </div>
 </section>
 </div>
@@ -195,6 +195,7 @@ const structuredData = {
 
 <section class="plain" id="get" aria-labelledby="get-title">
   <h2 id="get-title">Get notedav</h2>
+  <p class="large">The downloads still have their old names, Simple Notes Sync on Android and Simple Notes Desktop on the computer. The new name comes with an&nbsp;update.</p>
   <div class="downloads">{downloads.map(([title, note, links]) => <div><h3>{title} <small>{note}</small></h3><ul>{links.map(([name, href, text, hosted]) => <li class:list={{ hosted }}><a href={href}>{name}</a>{text}</li>)}</ul></div>)}</div>
 </section>
 </main>
