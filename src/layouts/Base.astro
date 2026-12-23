@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import themeJs from '../scripts/theme.js?url&no-inline';
 // Link preview from scripts/og.sh. In src/ instead of public/, so a new picture gets a new address (chats remember pictures by address)
 import ogImage from '../assets/og.png';
 
@@ -38,6 +39,7 @@ const de = lang === 'de';
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <Font cssVariable="--bricolage" preload />
 <Font cssVariable="--roboto" />
+<script is:inline src={themeJs}></script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdf7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15111a" media="(prefers-color-scheme: dark)">

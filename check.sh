@@ -19,6 +19,8 @@ for f in dist/*.html; do
 done
 # The same header and footer on every page
 for f in dist/*.html; do grep -q 'class="site-header"' "$f" && grep -q 'class="site-footer"' "$f" || fail "header or footer is missing in $f"; done
+# The button for day and night, and its script before the page is painted
+for f in dist/*.html; do sed '/<\/head>/q' "$f" | grep -qE '<script src="/_astro/theme\.[^"]+"></script>' && grep -q 'class="theme"' "$f" || fail "button for day and night is missing in $f"; done
 # Both fonts are in the build, the one of the site is preloaded
 [ "$(ls dist/_astro/fonts/*.woff2 | wc -l)" = 2 ] || fail "fonts are missing in dist/_astro/fonts"
 grep -q 'rel="preload" href="/_astro/fonts/' dist/index.html || fail "font is not preloaded"

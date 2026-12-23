@@ -1,7 +1,8 @@
 /* Shared by all pages: colours, header, footer, sheets and the parts taken from the app. Home page only: home.css, /hosting only: hosting.css.
    Every section is one large note card from the app and slides over the one before it. Colours and radii are measured in the app.
    Teal belongs to hosted sync, on every page.
-   Each colour is written once, light and dark together: light-dark() follows the setting of the device.
+   Each colour is written once, light and dark together: light-dark() follows the setting of the device,
+   or the button in the header (theme.js sets data-theme).
    Everything is in rem, wide screens grow through the root font size. */
 :root{
   color-scheme:light dark;
@@ -16,6 +17,7 @@
   --note-orange:light-dark(#f4d39b,#4b3b27);--note-pink:light-dark(#f5dbec,#4d243a);
   /* edge: gap between a sheet and the screen. inner: padding inside. sheet: the height that is fully visible below the header */
   --edge:.75rem;--inner:3.5rem;--header:4.85rem;--sheet:calc(100svh - var(--header) - var(--edge))}
+@media screen{:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:var(--header);background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:1700px){html{font-size:19px}}
@@ -60,6 +62,10 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
 .site-header nav a:hover{background:var(--line)}
 .site-header nav .hosted{background:var(--teal);font-weight:650;padding-inline:1.1rem;order:1}
 .site-header nav .hosted:hover,.site-header nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.theme{order:1;padding:0;border:0;border-radius:1.5rem;background:none;cursor:pointer;transition:background-color .2s}
+.theme:hover{background:var(--line)}
+.theme [data-to]:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.7rem;min-width:2.75rem;height:2.75rem}
+@media(scripting:none){.theme{display:none}}
 .menu-toggle{display:none;width:2.75rem;height:2.75rem;padding:.6rem;border:0;border-radius:50%;background:none;cursor:pointer}
 
 /* Sheets. In the stack each one stops as soon as its lower edge is visible, and the next slides over it. Taller ones scroll through first.
@@ -136,6 +142,7 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
   .stack>.sheet{position:relative;top:auto}
 }
 
+@media(min-width:901px){.theme .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:1180px){
   .faq{grid-template-columns:1fr 1fr}
   .devices{flex-wrap:wrap}
@@ -144,6 +151,8 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
   .site-header nav:not(:popover-open){display:none}
   .site-header nav{position:fixed;inset:var(--header) var(--edge) auto;width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:.25rem;background:var(--pill);border-radius:1.75rem;padding:.75rem;font-size:1.25rem;box-shadow:0 1rem 3rem #0003}
   .site-header nav a,.site-header nav .hosted{padding:.8rem 1.1rem;border-radius:1rem;order:0}
+  .theme{order:0;border-radius:1rem}
+  .theme [data-to]:not([hidden]){justify-content:start;height:auto;padding:.8rem 1.1rem}
   .menu-toggle{display:block}
   .site-footer{grid-template-columns:repeat(3,1fr)}
   .site-footer>div{grid-column:1/-1}

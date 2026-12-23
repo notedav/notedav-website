@@ -1,6 +1,6 @@
 ---
 // A screenshot of the app. The repository only holds the largest one of each, Astro makes the smaller widths.
-// If there is a <name>-dark, it is used in dark mode. `lightOnly` keeps the light one there too.
+// If there is a <name>-dark, it is used in dark mode, for the button in the header theme.js changes the media query. `lightOnly` keeps the light one there too.
 import { getImage } from 'astro:assets';
 interface Props { name: string; alt: string; kind: 'phone' | 'window'; sizes: string; lightOnly?: boolean; eager?: boolean }
 const { name, alt, kind, sizes, lightOnly = false, eager = false } = Astro.props;

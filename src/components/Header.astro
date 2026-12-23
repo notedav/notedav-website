@@ -1,12 +1,15 @@
 ---
 // One header for all pages, like the overview of the app: the search pill on the left, the purple button on the right. On the phone the same
 // menu is a popover (no script, Esc and a tap outside close it), on wide screens it is open inside the pill.
+// The button for day and night says what it does: the moon by day, the sun by night (theme.js, hidden without scripts).
 // `alternate`: the legal page in the other language.
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { github } from '../links';
 interface Props { lang?: 'en' | 'de'; alternate?: string }
 const { lang = 'en', alternate } = Astro.props;
 const de = lang === 'de';
+const modes = de ? { dark: 'Dunkelmodus', light: 'Hellmodus' } : { dark: 'Dark mode', light: 'Light mode' };
 const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
 ---
 <header class="site-header">
@@ -18,6 +21,10 @@ const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
       <a class="hosted" href="/hosting" lang="en" aria-current={here === '/hosting' ? 'page' : undefined}>Hosted sync</a>
       <a href={github}>GitHub</a>
       {alternate && <a href={alternate} lang={de ? 'en' : 'de'} hreflang={de ? 'en' : 'de'}>{de ? 'English' : 'Deutsch'}</a>}
+      <button class="theme" type="button">
+        <span data-to="dark" title={modes.dark}><Icon name="moon" /><span class="label">{modes.dark}</span></span>
+        <span data-to="light" title={modes.light} hidden><Icon name="sun" /><span class="label">{modes.light}</span></span>
+      </button>
     </nav>
     <button class="menu-toggle" type="button" popovertarget="menu" aria-label={de ? 'Menü' : 'Menu'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21M3 16H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
