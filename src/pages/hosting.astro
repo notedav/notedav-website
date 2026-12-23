@@ -18,11 +18,12 @@ const now = Date.UTC(2026, 11, 15, 18, 4);
 const start = await sealNote(noteId, { title, content: text, createdAt: now, updatedAt: now, deviceId: 'android-9f2c61b04e7d8a35', syncStatus: 'SYNCED', noteType: 'TEXT', color: '#FDCFE8', contentUpdatedAt: now });
 const shortName = (id: string) => `${id.slice(0, 8)}…${id.slice(-4)}.json`;
 
-// Plans: `help` is what I do for the price
+// Plans: `help` is only what differs. What every plan gets, the nightly backup included, stands once above them: next to the reset in Plus it
+// read as if Basic could do the same
 const plans = [
-  { id: 'basic', name: 'Basic', price: '€20', color: 'yellow', summary: 'One account, 10&nbsp;GB. For people who want sync without a server and help themselves.', help: ['The server, patched and backed up every&nbsp;night', 'App questions on GitHub, account and payment by&nbsp;mail'] },
-  { id: 'plus', name: 'Plus', price: '€45', color: 'green', summary: 'One account, 10&nbsp;GB. For people whose notes matter to&nbsp;them.', help: ['Everything in&nbsp;Basic', 'I reset your account to any of the last 30&nbsp;days', 'Your mail gets an answer within three working&nbsp;days'] },
-  { id: 'household', name: 'Household', price: '€90', color: 'lilac', summary: 'Up to five accounts, 10&nbsp;GB each, every one with its own key. Five people pay €18&nbsp;each.', help: ['Everything in&nbsp;Plus', 'Your mail comes&nbsp;first', 'On your own, it is simply a way to support the&nbsp;app'] },
+  { id: 'basic', name: 'Basic', price: '€20', color: 'yellow', summary: '<b>You help yourself.</b> One&nbsp;account.', help: ['Questions about the app on GitHub, mail only for account and&nbsp;payment', 'The app keeps deleted notes in its trash for 30&nbsp;days. Beyond that I don’t restore&nbsp;anything'] },
+  { id: 'plus', name: 'Plus', price: '€45', color: 'green', summary: '<b>You can ask me.</b> One&nbsp;account.', help: ['Write to me about anything, I answer within three working&nbsp;days', 'Overwritten or deleted for good? I set your whole account back to any of the last 30&nbsp;days'] },
+  { id: 'household', name: 'Household', price: '€90', color: 'lilac', summary: '<b>The same help for up to five people.</b> Everyone has an account and a key of their&nbsp;own.', help: ['Everything in&nbsp;Plus', 'Your mail comes&nbsp;first', 'Five people pay €18&nbsp;each. On your own, it is simply a way to support the&nbsp;app'] },
 ];
 const questions = [
   ['Do I need this?', 'No. The app is free and stays free. It keeps working offline and with any WebDAV&nbsp;server.'],
@@ -119,6 +120,7 @@ const questions = [
 <div class="anchor" id="plans"></div>
 <section class="sheet plans" style="--fill:var(--pill)">
   <h2>You pay for help, not for&nbsp;features.</h2>
+  <p class="large">Every plan runs on the same server: 10&nbsp;GB per account, always patched, and backed up every night in case the server breaks. The plans differ in what I do for&nbsp;you.</p>
   <div class="plan-grid">
     {plans.map(p => <div class="plan" style={`--card:var(--${p.color})`}>
       <h3>{p.name}</h3>
