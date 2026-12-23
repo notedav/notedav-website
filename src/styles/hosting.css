@@ -43,6 +43,7 @@
 
 /* Plans: four notes of the same size, the button always at the same height */
 .plans{gap:2.2rem}
+.plans>.large{max-width:49rem;margin-top:-.9rem}
 .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .plan{background:var(--card);border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem}
 .plan h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
