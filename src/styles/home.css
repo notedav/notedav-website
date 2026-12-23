@@ -1,0 +1,223 @@
+/* Home page. The notes of a week as cards to leaf through. Once it turns dark on the way, and the groceries can be ticked off. */
+
+/* First screen: the statement on the left, a wall of note cards on the right */
+.hero{grid-template-columns:minmax(0,1fr) 35rem;gap:3.5rem;align-items:center;align-content:stretch;padding-block:0}
+.hero .text{padding-block:1.5rem}
+.hero .lede{margin:1.5rem 0 1.4rem;max-width:33em}
+.hero .small{margin-top:1.1rem}
+/* Hosted sync appears here already: a card in its own colour, the whole area leads to the list */
+.tip{display:block;max-width:31rem;margin-top:1.6rem;padding:1rem 1.25rem 1.1rem;border-radius:1.25rem;background:var(--teal);line-height:1.4;text-decoration:none;transition:border-radius .25s}
+.tip:hover{border-radius:2rem}
+.tip b{display:block;font-size:1.25rem;font-weight:700}
+.tip u{font-weight:650}
+/* hidden instead of clip: the wall scrolls along when the keyboard reaches a checkbox below the edge. Only cards without a checkbox are
+   cut off at the top, because it could not scroll there */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;height:var(--sheet);min-height:36rem;overflow:hidden;align-content:start}
+.wall .card{--dp:.0888rem}
+.column{display:grid;gap:.9rem;align-content:start}
+.column-1{margin-top:-2.5rem}
+.column-2{margin-top:-6.5rem}
+
+/* Light and dark: two sheets with the same devices in the same place. The content of the dark one is fixed to the screen and clipped by the
+   edge of its sheet (clip-path), so phone and computer change exactly at the edge that moves up.
+   --h is the height of the devices: the window is 1.212 times as wide as high, the phone 0.448 times, plus gap and frame */
+.pair{--h:min(38rem,var(--sheet) - 5.6rem - 7.2rem,(100vw - 2*var(--edge) - 2*var(--inner) - 22rem)/1.67);padding:0}
+.stage{height:var(--sheet);min-height:30rem;padding:2.8rem var(--inner);display:grid;grid-template-rows:auto 1fr}
+.stage .devices{align-self:center;flex-wrap:nowrap}
+.stage .devices img{height:var(--h);width:auto;max-width:none}
+.stage .text{flex:1;padding-right:1rem}
+.night{color:#f6f1fb;clip-path:inset(0 round 2.5rem)}
+.night .stage{position:fixed;inset:var(--header) var(--edge) auto}
+.night .phone{border-color:#4a4350;background:#4a4350}
+/* The light sheet stays light in dark mode, otherwise there would be no change, but it does not glare */
+@media screen and (prefers-color-scheme:dark){.day img{filter:brightness(.82)}}
+/* Too low for the stage, or reduced motion: both sheets simply follow each other */
+@media(max-height:560px),(prefers-reduced-motion:reduce),print{
+  .pair{--h:min(30rem,(100vw - 2*var(--edge) - 2*var(--inner) - 22rem)/1.67)}
+  .stage{height:auto;gap:2rem}
+  .night{clip-path:none}
+  .night .stage{position:static}
+}
+
+/* Groceries: ticked means packed, the item leaves the table */
+.shopping{grid-template-columns:25rem 1fr;gap:2rem;padding-right:0}
+.list h2{margin-bottom:.4rem}
+.status{margin-bottom:1rem}
+.list label{display:flex;align-items:center;gap:1.1rem;font-size:1.875rem;line-height:1;padding:.62rem 0;font-weight:560;cursor:pointer}
+.list .check{width:1.95rem;height:1.95rem;border-width:.2rem;border-radius:.4rem}
+.list .check::after{width:1.15rem;height:1.15rem}
+.list span{text-decoration:line-through transparent .1em;transition:text-decoration-color .25s,opacity .25s}
+.list :checked+span{text-decoration-color:currentColor;opacity:.7}
+.list .large{margin-top:1.4rem}
+.table{position:relative;aspect-ratio:1.36;width:min(100%,max(30rem,(100svh - 12.7rem)*1.36));place-self:center}
+.table img{position:absolute;transition:transform .6s cubic-bezier(.2,1.1,.4,1),opacity .15s}
+.table .gone{transform:translate(12vw,60vh) rotate(50deg) scale(.7);opacity:0;transition:transform .6s cubic-bezier(.5,-.3,.7,.6),opacity .2s .4s}
+#tomatoes{width:30%;left:0;top:0}
+#basil{width:29%;left:69%;top:-4%;rotate:14deg}
+#zucchini{width:17%;left:7%;bottom:-1%;rotate:14deg}
+#bread{width:39%;left:31%;top:25%}
+#coffee{width:21%;left:76%;top:49%}
+#lemons{width:24%;left:62%;bottom:-3%}
+
+/* Recipe */
+.recipe{--h:min(42rem,var(--sheet) - 2*var(--inner) - 7.2rem)}
+.recipe .devices{gap:2.5rem;margin-top:2.4rem}
+.recipe .devices img{height:var(--h);min-height:24rem;width:auto}
+.recipe .text{flex:1;padding-left:1rem}
+.large h3+p{margin-top:0}
+
+/* Pick a colour: the whole sheet takes it, like a note in the app. Colours from NoteColorPalette.kt */
+.tinted{align-content:space-evenly;gap:2rem;background:var(--color);transition:background-color .35s}
+.tinted h2{font-size:clamp(2.6rem,8.7vw,8.2rem);line-height:.93}
+.swatches{border:0;display:flex;justify-content:space-between;gap:.8rem}
+.swatches input{appearance:none;flex:1;aspect-ratio:1;margin:0;border-radius:50%;background:var(--color);box-shadow:inset 0 0 0 .16rem light-dark(#17121f33,#ffffff40);cursor:pointer;transition:border-radius .25s,box-shadow .2s}
+.swatches input:hover{border-radius:35%}
+.swatches input:checked{border-radius:30%;box-shadow:inset 0 0 0 .28rem var(--ink)}
+.tinted:has([value=red]:checked),.swatches [value=red]{--color:light-dark(#f28b82,#7a3028)}
+.tinted:has([value=orange]:checked),.swatches [value=orange]{--color:light-dark(#fbbc04,#6b4e00)}
+.tinted:has([value=yellow]:checked),.swatches [value=yellow]{--color:light-dark(#fff475,#5c5200)}
+.tinted:has([value=green]:checked),.swatches [value=green]{--color:light-dark(#ccff90,#2d5a0f)}
+.tinted:has([value=teal]:checked),.swatches [value=teal]{--color:light-dark(#a7ffeb,#145c45)}
+.tinted:has([value=blue]:checked),.swatches [value=blue]{--color:light-dark(#cbf0f8,#104f5c)}
+.tinted:has([value=darkblue]:checked),.swatches [value=darkblue]{--color:light-dark(#aecbfa,#0d3360)}
+.tinted:has([value=purple]:checked),.swatches [value=purple]{--color:light-dark(#d7aefb,#3d1060)}
+.tinted:has([value=pink]:checked),.swatches [value=pink]{--color:light-dark(#fdcfe8,#6b1940)}
+.tinted:has([value=brown]:checked),.swatches [value=brown]{--color:light-dark(#e6c9a8,#4a2d10)}
+.tinted:has([value=gray]:checked),.swatches [value=gray]{--color:light-dark(#e8eaed,#2e3135)}
+.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 3rem}
+
+/* Sync: three options, the third in the colour of hosted sync */
+.sync{grid-template-columns:5fr 7fr;gap:4rem;align-items:center}
+.sync h2{margin-bottom:1.4rem}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+.option{background:var(--card);padding:1.9rem;border-radius:1.75rem;font-size:1.25rem;line-height:1.42}
+.option h3{font-size:2.25rem;line-height:1.1;letter-spacing:-.015em;margin-bottom:.7rem}
+.option p+p{margin-top:.9rem;font-weight:650}
+.option:nth-child(1){rotate:-2.5deg}
+.option:nth-child(2){rotate:2deg;margin-top:2.2rem}
+.option:nth-child(3){grid-column:1/-1;rotate:-1deg;margin:.4rem 3rem 0 1.5rem}
+
+/* Hosted sync. The same note twice, one on top of the other: above as you write it, below as it lies on the server. The seam moves up while
+   the sheet arrives. Without animation it is at its place right away */
+.hosted-sheet{grid-template-columns:6fr 5fr;gap:4rem;align-items:center}
+.hosted-sheet .large{margin:1.5rem 0 1.8rem}
+.hosted-sheet .small{margin-top:1.2rem}
+/* --seam lies exactly between the third and the fourth item: padding, title, then three rows */
+.morph{--text:1.5rem;--row:calc(1.5*var(--text) + .5rem);--seam:calc(5.7rem + 3*var(--row));position:relative;width:100%;max-width:36rem;margin-inline:auto;border-radius:1.75rem;overflow:clip}
+.morph .readable{background:var(--note-pink);padding:2rem;font:400 var(--text)/1.5 var(--roboto)}
+.morph .readable h3{font:500 2.25rem/2.8rem var(--roboto);margin-bottom:.9rem}
+.morph .readable li{display:flex;align-items:center;gap:.8rem;height:var(--row);white-space:nowrap}
+.morph .readable .check{pointer-events:none}
+.morph .sealed{position:absolute;inset:0;padding:calc(var(--seam) + 1.4rem) 2rem 0;background:#17121f;color:#cfc8dc;font-size:1.0625rem;line-height:1.7rem;clip-path:inset(var(--seam) 0 0)}
+.morph .sealed div{height:calc(6*1.7rem);overflow:hidden}
+.morph .sealed b{color:#fff}
+.morph .sealed i{background:#ffd966;color:#17121f}
+.morph::after{content:"";position:absolute;inset:var(--seam) 0 auto;height:.35rem;translate:0 -50%;background:var(--teal)}
+.caption{display:flex;justify-content:space-between;max-width:36rem;margin:.8rem auto 0;font-size:1.25rem;font-weight:650}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .hosted-sheet{view-timeline:--hosted block}
+  .morph .sealed,.morph::after{animation:seal linear both;animation-timeline:--hosted;animation-range:entry 45% entry 100%}
+  .morph::after{animation-name:seam}
+  @keyframes seal{from{clip-path:inset(100% 0 0)}}
+  @keyframes seam{from{top:100%}}
+}}
+
+/* The apps stay free */
+.free{min-height:0;padding-block:5rem 4.5rem;grid-template-columns:1fr 1fr;gap:2.8rem 4rem}
+.free h2{grid-column:1/-1;font-size:clamp(2.6rem,8.7vw,8.2rem);line-height:.93}
+.free p+p{margin-top:1.1rem}
+
+/* Downloads */
+.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;margin-top:2.4rem}
+.downloads h3{font-size:2rem;line-height:1.2;letter-spacing:-.02em}
+.downloads small{display:block;font-weight:400;font-size:1rem;letter-spacing:0;margin-top:.2rem}
+.downloads ul{margin:.8rem -1.1rem 0}
+.downloads li{position:relative;padding:.7rem 1.1rem;border-radius:1rem;transition:background-color .2s}
+.downloads li:hover{background:var(--pill)}
+.downloads a{display:block;font-size:1.25rem;line-height:1.3;font-weight:700}
+.downloads a::after{content:"";position:absolute;inset:0;border-radius:1rem}
+.downloads .hosted{background:var(--teal)}
+.downloads .hosted:hover{background:var(--teal);text-decoration:underline}
+
+@media(prefers-reduced-motion:no-preference){
+  /* The cards settle on the wall one after the other, and the columns move against each other while scrolling */
+  .wall .card{animation:settle .7s calc(var(--i)*70ms) cubic-bezier(.16,1,.3,1) both}
+  @keyframes settle{from{transform:translateY(5rem);opacity:0}}
+  @supports(animation-timeline:view()){
+    .column{animation:column-1 linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    .column-2{animation-name:column-2}
+    @keyframes column-1{to{transform:translateY(-5rem)}}
+    @keyframes column-2{to{transform:translateY(4rem)}}
+    .table img{animation:land linear both;animation-timeline:view();animation-range:entry 10% entry 95%}
+    @keyframes land{from{translate:0 12rem}}
+  }
+}
+
+@media(max-width:1180px){
+  .hero{grid-template-columns:1fr 20rem}
+  .wall .card{--dp:.075rem}
+  .recipe .text{flex:1 1 100%;order:3;padding:0}
+  .recipe{--h:min(42rem,(100vw - 2*var(--edge) - 2*var(--inner) - 3.5rem)/1.2)}
+  .sync,.hosted-sheet{grid-template-columns:1fr;gap:3rem}
+  .shopping{grid-template-columns:21rem 1fr}
+}
+/* Tablet in portrait: the text sits above the devices, which take the full width */
+@media(max-width:1180px) and (orientation:portrait) and (min-width:761px){
+  .sheet:not(.pair){min-height:0}
+  .pair h2{font-size:12.4vw;max-width:6.5em}
+  .pair{--h:min(var(--sheet) - 24rem,(100vw - 2*var(--edge) - 2*var(--inner) - 3rem)/1.67);--air:max(0rem,(var(--sheet) - var(--h) - 28rem)/2)}
+  .stage .devices{flex-wrap:wrap;justify-content:center;align-self:stretch;align-content:space-between;padding:1.4rem 0 var(--air)}
+  .stage .text{flex:1 1 100%;padding:0}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:1rem}
+  .wall{height:26rem;min-height:0}
+  .column{margin-top:0;animation:none}
+  .shopping{grid-template-columns:18rem 1fr}
+  .table{width:100%}
+  .devices{gap:1.5rem}
+  .thirds,.downloads{column-gap:1.5rem}
+}
+@media(max-width:760px){
+  .hero .text{padding-top:2.2rem}
+  .wall{height:21rem}
+  .wall .card{--dp:.0675rem}
+  /* Phone: the same phone at the bottom of both sheets, at the same distance from the edge. The computer is only in the light one, above it */
+  .pair{--h:min(30rem,var(--sheet) - 19rem);min-height:0}
+  .stage{height:auto;min-height:0;padding:2rem var(--inner);gap:1.4rem}
+  .stage .devices{flex-direction:column;gap:1.4rem;align-self:stretch;justify-content:space-between}
+  .stage .text{padding:0}
+  .stage .devices .window{width:100%;height:auto}
+  .night{min-height:var(--sheet);border-radius:1.75rem;clip-path:inset(0 round 1.75rem)}
+  .night .stage{height:var(--sheet)}
+  .night .window{display:none}
+  .wide-only{display:none}
+  .recipe .devices{margin-top:1.6rem;justify-content:center}
+  .recipe .devices .window{width:100%;height:auto;min-height:0}
+  .recipe .devices .phone{width:16rem;height:auto}
+  .shopping{grid-template-columns:1fr;gap:1.2rem;padding-right:var(--inner)}
+  .list label{font-size:1.625rem;padding:.6rem 0}
+  .tinted{min-height:var(--sheet)}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr)}
+  .swatches input{width:100%}
+  .options{grid-template-columns:1fr}
+  .option:nth-child(n){margin:0;rotate:none}
+  .thirds,.free,.downloads{grid-template-columns:1fr}
+  .morph{--text:1.125rem}
+  .morph .readable{padding-inline:1.4rem}
+  .morph .readable h3{font-size:1.75rem}
+  .caption{font-size:1rem}
+  .morph .sealed{padding:calc(var(--seam) + 1.1rem) 1.4rem 0}
+  .morph .sealed div{height:calc(5*1.7rem)}
+}
+@media(max-width:389px){
+  .morph{--text:1rem}
+  .morph .readable,.morph .sealed{padding-inline:1.1rem}
+}
+/* Paper: the text counts. Pictures, colour picker and the second face of the note stay away */
+@media print{
+  .sheet picture,.table,.swatches,.morph .sealed,.morph::after,.caption{display:none}
+  .stage,.night .stage{position:static;display:block;height:auto;min-height:0;padding:0}
+  .wall{height:auto;min-height:0;overflow:visible}
+  .column,.wall .card{animation:none;margin:0}
+}

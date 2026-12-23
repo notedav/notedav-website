@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import AppImage from '../components/AppImage.astro';
+import Icon from '../components/Icon.astro';
+import { getImage } from 'astro:assets';
+import { sealNote } from '../sealed';
+import { github, desktop, play, fdroid, izzy, aur, liberapay, weblate } from '../links';
+import stackJs from '../scripts/stack.js?url&no-inline';
+import groceriesJs from '../scripts/groceries.js?url&no-inline';
+import '../styles/home.css';
+
+// Naming on this page: notedav is always the app, the paid service is "Hosted sync". Its only price is in the teal section, the plans are on /hosting.
+
+// The wall on the first screen: two columns of note cards, i counts the order in which they settle
+type Card = { color: string; title?: string; pin?: boolean; text?: string[]; bullets?: string[]; checks?: [string, boolean?, boolean?][]; time: string };
+const wall: Card[][] = [[
+  { color: 'blue', title: 'Weekend at the lake', pin: true, text: ['We leave on <b>Friday at 4&nbsp;pm</b>.'], bullets: ['Pick up the boat', 'Charcoal and blankets', 'Swimwear', 'Guitar'], time: '12 min ago' },
+  { color: 'yellow', text: ['Dentist Tuesday 8:30'], time: '55 min ago' },
+  { color: 'lilac', title: 'Living room ideas', text: ['Reading lamp next to the sofa. Paint the shelf white, <i>not</i> gray.', 'Buy the rug <b>after</b> painting.'], time: '5 hours ago' },
+  { color: 'sand', title: 'Bike', text: ['Front <b>3.5 bar</b>, rear <b>4 bar</b>. Oil the chain in&nbsp;April.'], time: '2 days ago' },
+  { color: 'orange', title: 'Copenhagen, 3 days', text: ['Rent bikes, Nyhavn in the morning.'], time: '3 days ago' },
+], [
+  { color: 'gray', title: 'Reading list', bullets: ['<s>Frankenstein</s>', 'The Time Machine', 'Pride and Prejudice', 'Treasure Island'], time: '20 min ago' },
+  { color: 'green', title: 'Groceries', pin: true, checks: [['Farmers market'], ['Tomatoes', false, true], ['Basil', false, true], ['Zucchini', false, true], ['Bakery']], time: '34 min ago' },
+  { color: 'rose', title: 'Mara’s birthday', checks: [['Pick up the cake'], ['Hang up fairy lights'], ['Playlist'], ['Sign the card', true]], time: '2 hours ago' },
+  { color: 'teal', title: 'Packing for the Alps', checks: [['Rain jacket'], ['Headlamp'], ['Train tickets', true]], time: 'Yesterday' },
+]];
+
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/groceries/*.webp', { eager: true });
+const groceries = await Promise.all([['tomatoes', 'Tomatoes'], ['basil', 'Basil'], ['zucchini', 'Zucchini'], ['bread', 'Sourdough bread'], ['coffee', 'Coffee beans'], ['lemons', 'Lemons']].map(async ([id, name]) => {
+  const src = pictures[`../assets/groceries/${id}.webp`].default;
+  return { id, name, src, image: await getImage({ src, widths: [160, 240, 360, 480, 640].filter(w => w <= src.width), width: src.width, format: 'webp', quality: 85 }) };
+}));
+
+const birthday = ['Pick up the cake at 3', 'Fairy lights from the attic', 'Playlist: ask Jonas', 'Blue scarf from the market', 'Sign the card', 'Candles', 'Call Grandma'];
+const noteId = '7c1e0a92-4b6d-4f0e-9d1a-3e5b2c8f6a41';
+const now = Date.UTC(2026, 11, 15, 18, 4);
+const file = await sealNote(noteId, { title: 'Mara’s birthday', content: '', createdAt: now, updatedAt: now, deviceId: 'android-9f2c61b04e7d8a35', syncStatus: 'SYNCED',
+  noteType: 'CHECKLIST', checklistItems: birthday.map((text, order) => ({ id: crypto.randomUUID(), text, isChecked: false, order })), color: '#FDCFE8', contentUpdatedAt: now });
+
+const colors = [['red', 'Red'], ['orange', 'Orange'], ['yellow', 'Yellow'], ['green', 'Green'], ['teal', 'Teal'], ['blue', 'Blue'], ['darkblue', 'Dark blue'], ['purple', 'Purple'], ['pink', 'Pink'], ['brown', 'Brown'], ['gray', 'Gray']];
+
+const downloads: [string, string, [string, string, string, boolean?][]][] = [
+  ['Android', '7 and newer, under 6 MB', [['Google Play', play, 'Updates install inside the app.'], ['F-Droid', fdroid, 'Contains no Google libraries.'], ['IzzyOnDroid', izzy, 'For your F-Droid app, with new versions sooner.'], ['GitHub', github + '/releases/latest', 'The APK file. Obtainium keeps it up to date.']]],
+  ['Computer', 'In English', [['Windows', desktop + '/releases/latest', 'The setup file. After that the app updates itself.'], ['Linux', desktop + '/releases/latest', 'As .deb, .rpm or AppImage.'], ['Arch Linux', aur, 'In the AUR.']]],
+  ['Sync', 'Only if you want it', [['Hosted sync', '/hosting', 'I run the server. Join the early access list.', true], ['Your own server', github + '/blob/main/QUICKSTART.md', 'The setup guide on GitHub. Free.']]],
+];
+
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'notedav', alternateName: ['Simple Notes Sync', 'Simple Notes'],
+  applicationCategory: 'ProductivityApplication', operatingSystem: 'Android 7.0+, Windows, Linux', url: Astro.site!.href, downloadUrl: play,
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, sameAs: [github, desktop],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+};
+---
+<Base title="notedav · Free notes for Android, Windows and Linux" description="Free notes and checklists, formerly Simple Notes Sync. They work offline and without an account, and sync with your own server or hosted by me.">
+<main id="main">
+<div class="stack">
+<section class="sheet hero" style="--fill:var(--lilac)">
+  <div class="text">
+    <h1>Notes that stay&nbsp;yours.</h1>
+    <p class="lede">Free notes and checklists for Android, Windows and Linux. They work offline and without an&nbsp;account.</p>
+    <div class="buttons"><a class="btn" href={play}>Google Play</a><a class="btn" href={fdroid}>F-Droid</a><a class="btn" href="#get">Windows and Linux</a></div>
+    <a class="tip" href="/hosting#list"><b>Want sync, but no server?</b> I’ll run one for you, and your notes reach it encrypted. <u>Join the early access&nbsp;list</u></a>
+    <p class="small"><b>Formerly Simple Notes Sync.</b> <a href="#name">Only the name is&nbsp;new.</a></p>
+  </div>
+  <div class="wall" data-ui role="group" aria-label="Notes as they look in the app. You can tick the boxes.">
+    {wall.map((column, c) => <div class={`column column-${c + 1}`}>{column.map((n, i) => (
+      <div class="card" style={`--card:var(--note-${n.color});--i:${i * 2 + c}`}>
+        {n.title && <p class="title">{n.title}{n.pin && <Icon name="pin" />}</p>}
+        {n.text?.map(t => <p set:html={t} />)}
+        {n.bullets && <ul class="bullets">{n.bullets.map(t => <li set:html={t} />)}</ul>}
+        {n.checks && <ul>{n.checks.map(([t, checked, indented]) => <li class:list={{ indented }}><label><input class="check" type="checkbox" checked={checked}><span>{t}</span></label></li>)}</ul>}
+        <p class="time"><Icon name={n.checks ? 'list' : 'note'} />{n.time}</p>
+      </div>))}</div>)}
+  </div>
+</section>
+
+<div class="anchor" id="app"></div>
+<section class="sheet pair day" style="--fill:var(--blue)">
+  <div class="stage">
+    <h2>From the sofa to&nbsp;the&nbsp;desk.</h2>
+    <div class="devices">
+      <div class="text large"><p>Three lines on the phone. On the computer they are already there, with room for the&nbsp;photo.</p><p class="wide-only">Each app works on its own&nbsp;too.</p></div>
+      <AppImage name="desktop-living" kind="window" lightOnly eager sizes="(max-width: 760px) calc(100vw - 4rem), 47vw" alt="notedav on a computer: the list of notes on the left, the note Living room ideas with a photo on the right" />
+      <AppImage name="overview" kind="phone" lightOnly eager sizes="(max-width: 760px) 12.5rem, 19vw" alt="The same notes in notedav on a phone: pinned notes, folders and notes in different colours" />
+    </div>
+  </div>
+</section>
+
+<div class="anchor"></div>
+<section class="sheet pair night" style="--fill:var(--night)">
+  <div class="stage">
+    <h2>Light, dark, pitch&nbsp;black.</h2>
+    <div class="devices">
+      <div class="text large"><p>Your system decides, or you do. Seven colour schemes on the phone, fourteen on the&nbsp;computer.</p></div>
+      <AppImage name="desktop-living-dark" kind="window" eager sizes="(max-width: 760px) calc(100vw - 4rem), 47vw" alt="The same note on the computer in the dark theme" />
+      <AppImage name="overview-dark" kind="phone" eager sizes="(max-width: 760px) 12.5rem, 19vw" alt="The same list on the phone in the dark theme" />
+    </div>
+  </div>
+</section>
+
+<div class="anchor"></div>
+<section class="sheet shopping" style="--fill:var(--green)">
+  <div class="list" id="groceries" data-ui role="group" aria-label="Groceries, a checklist to try">
+    <h2>Groceries</h2>
+    <p class="status" aria-live="polite">6 open · 0 done</p>
+    {groceries.map(g => <label><input class="check" type="checkbox" value={g.id}><span>{g.name}</span></label>)}
+    <p class="large">No signal between the shelves? The list is on the phone itself. As a widget it also sits on your home screen, and you tick it there without opening the&nbsp;app.</p>
+  </div>
+  <div class="table">{groceries.map(g => <img id={g.id} src={g.image.src} srcset={g.image.srcSet.attribute} sizes="auto, (max-width: 760px) 36vw, 20vw" width={g.src.width} height={g.src.height} loading="lazy" decoding="async" alt="">)}</div>
+</section>
+
+<div class="anchor"></div>
+<section class="sheet recipe" style="--fill:var(--coral)">
+  <h2>Type it plain, read&nbsp;it&nbsp;neat.</h2>
+  <div class="devices">
+    <AppImage name="desktop-pizza" kind="window" sizes="(max-width: 760px) calc(100vw - 4rem), 29rem" alt="The recipe Pizza dough for Saturday on a computer, written in Markdown" />
+    <AppImage name="editor" kind="phone" sizes="(max-width: 900px) 16rem, 19rem" alt="The same recipe on a phone, with a table, numbered steps and a checklist" />
+    <div class="text large">
+      <p>notedav understands Markdown. Headings, tables and lists turn out right on every&nbsp;device.</p>
+      <h3>Coming from Google Keep?</h3><p>Import your notes. Checklists stay&nbsp;checklists.</p>
+      <h3>Someone without the app?</h3><p>Send them the note as a&nbsp;PDF.</p>
+    </div>
+  </div>
+</section>
+
+<div class="anchor"></div>
+<section class="sheet tinted">
+  <h2>Give it a&nbsp;colour.</h2>
+  <fieldset class="swatches" data-ui><legend class="sr-only">Colour of this card</legend>{colors.map(([value, name]) => <input type="radio" name="color" value={value} aria-label={name} title={name} checked={value === 'pink'}>)}</fieldset>
+  <div class="thirds large">
+    <div><h3>Find it again</h3><p>Search goes through all folders at once. Pin what you need every&nbsp;day.</p></div>
+    <div><h3>Keep it here</h3><p>Mark a folder as local, and its notes never leave this&nbsp;device.</p></div>
+    <div><h3>Lock it</h3><p>On Android the app opens only with your fingerprint, face or PIN, if you&nbsp;like.</p></div>
+  </div>
+</section>
+
+<div class="anchor" id="sync"></div>
+<section class="sheet sync" style="--fill:var(--pill)">
+  <div class="large">
+    <h2>Sync is up to&nbsp;you.</h2>
+    <p>The phone syncs when you open the app or save a note, the computer seconds after every change. If a note changed on both, you see the two versions side by side and&nbsp;choose.</p>
+    <p><b>Encrypted, if you want.</b> You can turn end-to-end encryption on and off, on the phone and on the computer. Your other devices join with your passphrase or a recovery code. It is still a&nbsp;beta.</p>
+  </div>
+  <div class="options">
+    <div class="option rise" style="--card:var(--note-yellow)"><h3>No sync</h3><p>Just this device. Everything works offline, and a backup file moves your notes to your next&nbsp;phone.</p><p>Free</p></div>
+    <div class="option rise" style="--card:var(--note-green)"><h3>Your own server</h3><p>Nextcloud, ownCloud, a NAS, or the small Docker server I keep on GitHub. Any WebDAV server will&nbsp;do.</p><p>Free. <a href={github + '/blob/main/QUICKSTART.md'}>Setup&nbsp;guide</a></p></div>
+    <div class="option rise" style="--card:var(--teal)"><h3>Hosted sync</h3><p>My server, for everyone who would rather not run one. I look after it, and it only takes encrypted&nbsp;notes.</p><p>A plan by the year. <a href="/hosting">How it&nbsp;works</a></p></div>
+  </div>
+</section>
+
+<div class="anchor" id="hosted"></div>
+<section class="sheet hosted-sheet" style="--fill:var(--teal)">
+  <div>
+    <h2>No server? I’ll run one for&nbsp;you.</h2>
+    <div class="large"><p>With hosted sync you type an address, a name and a password into the app. I keep the server patched and back it up every&nbsp;night.</p><p>Your notes are encrypted on your devices. I get noise, and I can’t undo&nbsp;it.</p><p><b>From €20 a year</b>, once encryption is out of&nbsp;beta.</p></div>
+    <div class="buttons"><a class="btn" href="/hosting#list">Join the early access list</a><a class="btn secondary" href="/hosting#plans">See the plans</a></div>
+    <p class="small">Joining costs nothing and commits you to&nbsp;nothing.</p>
+  </div>
+  <div>
+    <div class="morph" data-ui role="img" aria-label="The checklist Mara’s birthday. Its lower half has turned into encrypted bytes.">
+      <div class="readable"><h3>Mara’s birthday</h3><ul>{birthday.map(t => <li><span class="check"></span>{t}</li>)}</ul></div>
+      <div class="sealed bytes"><div><b>{noteId.slice(0, 8)}…{noteId.slice(-4)}.json</b><br><b>{file.header}</b> <i>{file.nonce}</i> {file.noise.slice(0, 900)}</div></div>
+    </div>
+    <p class="caption"><span>You see a note.</span><span>I see {file.size.toLocaleString('en-GB')} bytes.</span></p>
+  </div>
+</section>
+
+<div class="anchor" id="free"></div>
+<section class="sheet free large" style="--fill:var(--orange)">
+  <h2>The apps stay&nbsp;free.</h2>
+  <div>
+    <p>On the phone and on the computer there is one version, and you get all of it. Whoever pays for hosted sync pays for a server, and gets the same apps as&nbsp;you.</p>
+    <p>The code is open source under the AGPL. What is published stays free to use, even if I changed my&nbsp;mind.</p>
+  </div>
+  <div>
+    <p>I’m Fabian. I write the apps in Bremen, in my evenings, because I use them myself. Some people give a little on <a href={liberapay}>Liberapay</a>, and I’m grateful for every&nbsp;one.</p>
+    <p id="name"><b>Simple Notes Sync is now notedav.</b> Same apps, same developer, same notes. If you already have them, just update: there is nothing to&nbsp;move.</p>
+  </div>
+</section>
+</div>
+
+<section class="plain" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Questions</h2>
+  <div class="faq">
+    <div><h3>Do I need an account?</h3><p>No. Install the app and write. If you sync, you enter the address and password of your&nbsp;server.</p></div>
+    <div><h3>Do I need both apps?</h3><p>No. Each works on its own. Together they need a server in between, yours or&nbsp;mine.</p></div>
+    <div><h3>Is there a version for iPhone or Mac?</h3><p>No, only for Android, Windows and&nbsp;Linux.</p></div>
+    <div><h3>Who can read my notes?</h3><p>Without sync, the apps send them nowhere. With your own server, they go there and nowhere else. With hosted sync, they reach me encrypted, and I can <a href="/hosting#see">still see a few things</a>. If Android’s own backup is on, Google’s copy of your phone includes your&nbsp;notes.</p></div>
+    <div><h3>Why does Windows warn me about the setup file?</h3><p>It isn’t signed yet. The <a href={desktop + '/blob/main/docs/TROUBLESHOOTING.md#windows-warns-about-the-installer'}>page on GitHub</a> explains the warning and how to check your&nbsp;download.</p></div>
+    <div><h3>Where do I report a bug or suggest something?</h3><p>On GitHub, for <a href={github + '/issues'}>Android</a> or for the <a href={desktop + '/issues'}>desktop</a>. Ideas go into the <a href={github + '/discussions'}>discussions</a>. You can also help <a href={weblate}>translate the Android&nbsp;app</a>.</p></div>
+  </div>
+</section>
+
+<section class="plain" id="get" aria-labelledby="get-title">
+  <h2 id="get-title">Get notedav</h2>
+  <div class="downloads">{downloads.map(([title, note, links]) => <div><h3>{title} <small>{note}</small></h3><ul>{links.map(([name, href, text, hosted]) => <li class:list={{ hosted }}><a href={href}>{name}</a>{text}</li>)}</ul></div>)}</div>
+</section>
+</main>
+<Fragment slot="scripts"><script type="module" is:inline src={stackJs}></script><script type="module" is:inline src={groceriesJs}></script><script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} /></Fragment>
+</Base>

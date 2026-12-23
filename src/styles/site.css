@@ -1,0 +1,182 @@
+/* Shared by all pages: colours, header, footer, sheets and the parts taken from the app. Home page only: home.css, /hosting only: hosting.css.
+   Every section is one large note card from the app and slides over the one before it. Colours and radii are measured in the app.
+   Teal belongs to hosted sync, on every page.
+   Each colour is written once, light and dark together: light-dark() follows the setting of the device.
+   Everything is in rem, wide screens grow through the root font size. */
+:root{
+  color-scheme:light dark;
+  --ink:light-dark(#17121f,#f6f1fb);--soft:light-dark(#494251,#cac4d2);--ground:light-dark(#fdf7ff,#15111a);--pill:light-dark(#ebe6ef,#2d2833);
+  --primary:light-dark(#7b1fa2,#ddb9ff);--on-primary:light-dark(#fff,#3d1060);--line:light-dark(#17121f26,#ffffff2e);
+  /* Surfaces: light from the store pictures, dark from the note colours of the app (NoteColorPalette.kt) */
+  --yellow:light-dark(#ffd966,#5f4500);--lilac:light-dark(#cdb4f6,#4a1874);--green:light-dark(#c3e88d,#2d5a0f);--coral:light-dark(#f99c8d,#7a3028);
+  --blue:light-dark(#a7c8ff,#0d3360);--teal:light-dark(#8de6cf,#145c45);--orange:light-dark(#ffb157,#74390a);--night:light-dark(#15111a,#000);
+  /* Note cards, measured in the overview of the app */
+  --note-blue:light-dark(#dcebf4,#273b47);--note-green:light-dark(#dcf3c3,#2f4129);--note-yellow:light-dark(#f4eeb9,#433d27);--note-lilac:light-dark(#e1cbf6,#35204a);
+  --note-rose:light-dark(#f2bab8,#532e30);--note-gray:light-dark(#ebe6ef,#2d2833);--note-sand:light-dark(#ecdccb,#3c2b25);--note-teal:light-dark(#ccf3ed,#29423c);
+  --note-orange:light-dark(#f4d39b,#4b3b27);--note-pink:light-dark(#f5dbec,#4d243a);
+  /* edge: gap between a sheet and the screen. inner: padding inside. sheet: the height that is fully visible below the header */
+  --edge:.75rem;--inner:3.5rem;--header:4.85rem;--sheet:calc(100svh - var(--header) - var(--edge))}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:var(--header);background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(min-width:1700px){html{font-size:19px}}
+@media(min-width:2200px){html{font-size:25px}}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;font:400 1.125rem/1.5 var(--bricolage);color:var(--ink);overflow-x:clip}
+main{flex:1}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:from-font}
+img,svg{display:block;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:.5rem;z-index:3;background:var(--ink);color:var(--ground);padding:.6rem 1rem;border-radius:1rem}
+.skip:focus{left:.5rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icon{width:1.5em;height:1.5em;fill:currentColor;flex:none}
+
+/* Type: page statement, section, small headings, text 20, small 16 */
+h1{font-size:clamp(3rem,7.3vw,7rem);line-height:.93;letter-spacing:-.025em;font-weight:760}
+h2{font-size:clamp(2.6rem,6.2vw,4.75rem);line-height:.98;letter-spacing:-.025em;font-weight:740}
+h3{font-size:1.25rem;line-height:1.35;font-weight:700}
+.large,.lede{font-size:1.25rem;line-height:1.42}
+.large p+p,.large p+h3{margin-top:1rem}
+.small{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:1.125rem;font-weight:650;text-decoration:none;padding:.8em 1.3em;border-radius:1rem;white-space:nowrap;background:var(--ink);color:var(--ground);transition:border-radius .25s,scale .15s}
+.btn:hover{border-radius:1.8rem}
+.btn:active{scale:.97}
+.btn.secondary{background:none;box-shadow:inset 0 0 0 .16rem currentColor;color:inherit}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* Header, like the overview of the app */
+.site-header{position:sticky;top:0;z-index:2;display:flex;gap:.5rem;padding:.75rem var(--edge) .6rem;background:var(--ground)}
+.pill{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--pill);border-radius:2rem;padding:0 .5rem 0 1.6rem;height:3.5rem}
+.mark{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.5rem;text-decoration:none}
+.mark svg{width:2.1rem;height:1.85rem;flex:none}
+.site-header .btn{height:3.5rem;font-size:1rem}
+.get{background:var(--primary);color:var(--on-primary)}
+.site-header nav{display:flex;align-items:center;gap:.4rem;position:static;inset:auto;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible;font-size:1rem;white-space:nowrap}
+.site-header nav a{padding:.5rem .8rem;border-radius:1.5rem;text-decoration:none;transition:background-color .2s}
+.site-header nav a:hover{background:var(--line)}
+.site-header nav .hosted{background:var(--teal);font-weight:650;padding-inline:1.1rem;order:1}
+.site-header nav .hosted:hover,.site-header nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.menu-toggle{display:none;width:2.75rem;height:2.75rem;padding:.6rem;border:0;border-radius:50%;background:none;cursor:pointer}
+
+/* Sheets. In the stack each one stops as soon as its lower edge is visible, and the next slides over it. Taller ones scroll through first.
+   stack.js measures --height. The anchor in front does not stick, otherwise links to earlier sections would lead nowhere */
+.sheet{position:relative;margin:0 var(--edge) var(--edge);background:var(--fill);border-radius:2.5rem;padding:var(--inner);min-height:var(--sheet);display:grid;align-content:center;overflow:clip}
+/* The shadow covers the gap below a short sheet, otherwise the one before the last would show through */
+.stack>.sheet{position:sticky;box-shadow:0 var(--edge) var(--ground);top:min(var(--header),calc(100svh - var(--height,100svh) - var(--edge)))}
+@media(scripting:none){.stack>.sheet{position:relative;top:auto}}
+.anchor{height:0}
+.plain{padding:7.5rem calc(var(--edge) + var(--inner)) 0}
+
+/* Devices */
+.phone{border:.4rem solid light-dark(#17121f,#4a4350);border-radius:1.75rem;background:light-dark(#17121f,#4a4350);max-width:100%}
+.window{border-radius:.9rem;max-width:100%}
+.devices{display:flex;gap:2rem;align-items:center}
+.devices picture{flex:none;max-width:100%}
+
+/* Note card of the app: radius 16 dp, padding 12, title 14/500, text 12, footer 11 */
+.card{--dp:.0625rem;font:400 calc(12*var(--dp))/1.36 var(--roboto);background:var(--card);border-radius:calc(16*var(--dp));padding:calc(12*var(--dp))}
+.card .title{font:500 calc(14*var(--dp))/1.35 var(--roboto);margin-bottom:calc(6*var(--dp));display:flex;justify-content:space-between;gap:.4em}
+.card .title .icon{width:1.05em;height:1.05em}
+.card ul{display:grid;gap:calc(3*var(--dp))}
+.card ul:has(label){gap:0}
+.card .indented{padding-left:calc(12*var(--dp))}
+.card .bullets li::before{content:"•";margin:0 .6em}
+.card label{min-height:max(1.5rem,calc(19.4*var(--dp)));display:flex;align-items:center;gap:calc(5*var(--dp));cursor:pointer}
+.card .time{display:flex;align-items:center;gap:.4em;font-size:calc(11*var(--dp));color:var(--soft);margin-top:calc(7*var(--dp))}
+.card .time .icon{width:1.1em;height:1.1em}
+.check{appearance:none;width:1.05em;height:1.05em;border:.13em solid currentColor;border-radius:.16em;margin:0;flex:none;display:grid;place-content:center;cursor:pointer}
+.check::after{content:"";width:.62em;height:.62em;background:var(--ground);clip-path:polygon(14% 44%,0 60%,38% 100%,100% 18%,84% 4%,36% 70%);opacity:0;scale:.3;transition:scale .2s cubic-bezier(.2,1.4,.4,1),opacity .1s}
+.check:checked{background:currentColor}
+.check:checked::after{opacity:1;scale:1}
+.card .check:checked+span{text-decoration:line-through;opacity:.7}
+
+/* What the file on the server shows: file header, random bytes, noise */
+.bytes{font-family:ui-monospace,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+.bytes b{font-weight:700}
+.bytes i{font-style:normal;background:light-dark(#ffd966,#6b5600)}
+
+/* Questions */
+.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 3rem;margin-top:2.2rem}
+.faq h3{font-size:1.125rem;margin-bottom:.3rem}
+
+/* Footer */
+.site-footer{display:grid;grid-template-columns:2.2fr repeat(3,1fr);gap:2.5rem 3rem;padding:6rem calc(var(--edge) + var(--inner)) 2.5rem;font-size:1rem}
+.site-footer p{margin-top:.8rem;max-width:34ch}
+.site-footer ul{margin-top:.4rem}
+.site-footer nav a{display:inline-block;padding:.3rem 0;text-decoration-color:transparent}
+.site-footer nav a:hover{text-decoration-color:currentColor}
+.legal-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1.5rem;border-top:.125rem solid var(--line);padding-top:1rem}
+
+/* Imprint, privacy, 404: title on the left, text on the right */
+.legal{display:grid;grid-template-columns:2fr 3fr;gap:2rem 3rem;align-content:start;padding:4rem calc(var(--edge) + var(--inner)) 0}
+.legal h1{font-size:clamp(2.1rem,4vw,3.75rem);line-height:1;hyphens:manual}
+.legal h2{font-size:1.5rem;line-height:1.3;letter-spacing:-.01em;margin:2.4rem 0 .5rem}
+.legal div{min-width:0;overflow-wrap:break-word}
+.legal div>:first-child{margin-top:0}
+.legal p,.legal li{max-width:38em}
+.legal p+p{margin-top:.75rem}
+.legal ul{list-style:disc;padding-left:1.2em;margin-block:.75rem}
+:lang(de) .legal{hyphens:auto;hyphenate-limit-chars:10 4 4}
+
+/* Pictures and cards rise into place while scrolling, without a script */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+    @keyframes rise{from{transform:translateY(7rem)}}
+  }
+}
+/* Reduced motion: nothing slides over anything else */
+@media(prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .stack>.sheet{position:relative;top:auto}
+}
+
+@media(max-width:1180px){
+  .faq{grid-template-columns:1fr 1fr}
+  .devices{flex-wrap:wrap}
+}
+@media(max-width:900px){
+  .site-header nav:not(:popover-open){display:none}
+  .site-header nav{position:fixed;inset:var(--header) var(--edge) auto;width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:.25rem;background:var(--pill);border-radius:1.75rem;padding:.75rem;font-size:1.25rem;box-shadow:0 1rem 3rem #0003}
+  .site-header nav a,.site-header nav .hosted{padding:.8rem 1.1rem;border-radius:1rem;order:0}
+  .menu-toggle{display:block}
+  .site-footer{grid-template-columns:repeat(3,1fr)}
+  .site-footer>div{grid-column:1/-1}
+}
+@media(max-width:760px){
+  :root{--inner:1.25rem}
+  .pill{padding-left:1.1rem}
+  .sheet{border-radius:1.75rem;padding-block:2rem;min-height:0}
+  .large,.lede{font-size:1.125rem}
+  .plain{padding-top:5rem}
+  .faq,.legal{grid-template-columns:1fr}
+  .legal{padding-top:2.5rem}
+  .site-footer{grid-template-columns:1fr 1fr;padding-top:5rem}
+}
+@media(max-width:389px){
+  .pill{padding-left:.8rem;padding-right:.2rem}
+  .mark{font-size:1.25rem;gap:.4rem}
+  .site-header .mark svg{width:1.6rem;height:1.4rem}
+  .site-header .btn{padding-inline:.8rem}
+}
+
+/* Print: light, no surfaces, everything in one column */
+@media print{
+  :root{color-scheme:light;--inner:0px;--edge:0px;--sheet:0px}
+  html{font-size:11px;background:none}
+  body{display:block}
+  .site-header{position:static}
+  .site-header nav,.site-header .btn,.menu-toggle,.skip,.site-footer nav:not(.legal-links){display:none}
+  .pill,.sheet,.stack>.sheet{position:static;background:none;color:#000;padding:0;overflow:visible}
+  .sheet,.plain,.site-footer{padding-block:1.5rem;border-top:1px solid #0003;border-radius:0}
+  .rise{animation:none}
+  .btn{background:none;color:#000;padding:0;text-decoration:underline}
+  .btn.secondary{box-shadow:none}
+  h1,h2,h3{break-after:avoid}
+  .card,img,li{break-inside:avoid}
+}

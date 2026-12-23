@@ -1,0 +1,12 @@
+Fonts of this site
+==================
+
+They are part of this repository and served from our own domain, not from Google Fonts. Astro includes them
+(astro.config.mjs, fonts) and gives them a name with a content hash.
+Taken from Google Fonts on 2026-12-17 (subset latin), the same fonts as in the store pictures of the app.
+
+bricolage.woff2  Bricolage Grotesque, variable wght 200-800 and opsz, the font of the site. The axis wdth is pinned to 100
+                 (fonttools varLib.instancer, wdth=100), which saves 48 KB
+roboto.woff2     Roboto, variable wght 100-900, only in the note cards (font of the app)
+
+Both under the SIL Open Font License 1.1, text in public/OFL.txt.

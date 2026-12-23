@@ -1,0 +1,11 @@
+---
+// Contact details of the imprint, in both languages. The address and the phone number come from the environment (.env.example), without them the build stops
+import { IMPRINT_ADDRESS, IMPRINT_PHONE } from 'astro:env/server';
+const { lang = 'en' } = Astro.props;
+const de = lang === 'de';
+---
+<p>Fabian Dettmer<br>
+  Dettmer IT{IMPRINT_ADDRESS.split('|').map(line => <><br>{line}</>)}{!de && ', Germany'}</p>
+<h2>{de ? 'Kontakt' : 'Contact'}</h2>
+<p>{de ? 'E-Mail' : 'Email'}: <a href="mailto:hello@notedav.com">hello@notedav.com</a><br>
+{de ? 'Telefon' : 'Phone'}: {IMPRINT_PHONE}</p>

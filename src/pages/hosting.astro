@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import AppImage from '../components/AppImage.astro';
+import ogImage from '../assets/og-hosting.png';
+import { sealNote } from '../sealed';
+import { github } from '../links';
+import stackJs from '../scripts/stack.js?url&no-inline';
+import sealJs from '../scripts/seal.js?url&no-inline';
+import earlyAccessJs from '../scripts/early-access.js?url&no-inline';
+import '../styles/hosting.css';
+
+// The other file in the example folder is the pizza recipe from the screenshots. seal.js encrypts the note to type into in the browser,
+// until then (and without scripts) this version is shown
+const noteId = '7c1e0a92-4b6d-4f0e-9d1a-3e5b2c8f6a41';
+const title = 'Mara’s birthday';
+const text = 'Pick up the cake at 3.\nFairy lights from the attic.\nGift: the blue scarf from the market.';
+const now = Date.UTC(2026, 11, 15, 18, 4);
+const start = await sealNote(noteId, { title, content: text, createdAt: now, updatedAt: now, deviceId: 'android-9f2c61b04e7d8a35', syncStatus: 'SYNCED', noteType: 'TEXT', color: '#FDCFE8', contentUpdatedAt: now });
+const shortName = (id: string) => `${id.slice(0, 8)}…${id.slice(-4)}.json`;
+
+// Plans: `help` is what I do for the price
+const plans = [
+  { id: 'basic', name: 'Basic', price: '€20', color: 'yellow', summary: 'One account, 10&nbsp;GB. For people who want sync without a server and help themselves.', help: ['The server, patched and backed up every&nbsp;night', 'App questions on GitHub, account and payment by&nbsp;mail'] },
+  { id: 'plus', name: 'Plus', price: '€45', color: 'green', summary: 'One account, 10&nbsp;GB. For people whose notes matter to&nbsp;them.', help: ['Everything in&nbsp;Basic', 'I reset your account to any of the last 30&nbsp;days', 'Your mail gets an answer within three working&nbsp;days'] },
+  { id: 'household', name: 'Household', price: '€90', color: 'lilac', summary: 'Up to five accounts, 10&nbsp;GB each, every one with its own key. Five people pay €18&nbsp;each.', help: ['Everything in&nbsp;Plus', 'Your mail comes&nbsp;first', 'On your own, it is simply a way to support the&nbsp;app'] },
+];
+const questions = [
+  ['Do I need this?', 'No. The app is free and stays free. It keeps working offline and with any WebDAV&nbsp;server.'],
+  ['When does it start?', 'Not before end-to-end encryption is out of beta on phone and computer. Then I write to the&nbsp;list.'],
+  ['Does it work with the desktop app?', 'Yes, next to your phone or without one. You can turn encryption on and off in either app. The other device joins with your passphrase or the recovery&nbsp;code.'],
+  ['What happens when I forget my passphrase?', 'When you turn on encryption, the app shows you a recovery code and asks you to confirm it. With that code any of your devices gets back in. If you lose both, the copy on my server stays unreadable for good, for me as well. The notes on your devices are not&nbsp;affected.'],
+  ['What can you see?', 'Never what you write. I do see file sizes and times, your IP address, your email address and your payments. <a href="#see">The full&nbsp;list</a>.'],
+  ['What does encryption switch off?', 'Markdown sync. Its .md files would be readable on the server, so the app turns it&nbsp;off.'],
+  ['Does it renew by itself?', 'No. The year ends, I write to you before, and you&nbsp;decide.'],
+  ['What if you stop?', 'I announce it three months ahead and refund the unused months. Your notes are on your devices&nbsp;anyway.'],
+  ['Who can pay?', 'At first only people in the EU, by bank&nbsp;transfer.'],
+];
+---
+<Base title="Hosted sync for notedav" description="Encrypted sync for the free notes app notedav without running a server, from €20 a year. Opens once end-to-end encryption is out of beta." path="hosting" og={ogImage} ogAlt="Hosted sync for notedav: Your notes. Your key. My server.">
+<main id="main">
+<div class="stack">
+<section class="sheet key" style="--fill:var(--teal)">
+  <div>
+    <h1>Your notes.<br>Your key.<br>My server.</h1>
+    <p class="lede">Hosted sync for the free notes app <a href="/">notedav</a>, from €20 a year. It opens once end-to-end encryption is out of&nbsp;beta.</p>
+    <div class="buttons"><a class="btn" href="#list">Join the early access list</a><a class="btn secondary" href="#plans">See the plans</a></div>
+    <p class="small">Nothing to pay&nbsp;yet.</p>
+  </div>
+  <div class="demo">
+    <div class="note" data-ui>
+      <input id="t" type="text" value={title} aria-label="Note title" autocomplete="off" spellcheck="false">
+      <textarea id="c" aria-label="Note text" autocomplete="off" spellcheck="false" rows="3" set:text={text} />
+    </div>
+    <p class="hint">Type into the note. Below is what would reach me, encrypted right here in your browser. Nothing is&nbsp;sent.</p>
+    <div class="server" data-ui>
+      <table aria-label="Files on my server, in the folder notes-e2ee">
+        <thead><tr><th scope="col">notes-e2ee/</th><th scope="col">Size</th><th scope="col">Changed</th></tr></thead>
+        <tbody>
+          <tr><td>e2ee.json</td><td>586 B</td><td>Dec 3</td></tr>
+          <tr><td>{shortName('0b5e94d2-8f1c-4c55-b0e7-52a9d4c1a1c4')}</td><td>809 B</td><td>Dec 15</td></tr>
+          <tr class="live"><td>{shortName(noteId)}</td><td id="fs">{start.size.toLocaleString('en-GB')} B</td><td id="ft">now</td></tr>
+        </tbody>
+      </table>
+      <div class="bytes" id="hex" role="img" aria-label="The encrypted note as bytes, unreadable"><b>{start.header}</b> <i>{start.nonce}</i> {start.noise}</div>
+    </div>
+  </div>
+</section>
+
+<div class="anchor" id="how"></div>
+<section class="sheet how" style="--fill:var(--yellow)">
+  <div>
+    <h2>Three things to&nbsp;type.</h2>
+    <div class="large">
+      <p>Server address, username and password, in the server settings of the app. I send you all three once your plan&nbsp;opens.</p>
+      <p>Then you turn on encryption and choose a passphrase. I never see it, and I can’t reset it: the app gives you a recovery code for&nbsp;that.</p>
+      <p>That works on the phone and on the computer. The second device joins with the&nbsp;passphrase.</p>
+    </div>
+  </div>
+  <div class="mail rise" data-ui role="group" aria-label="Example of the mail with your account">
+    <dl><dt>From</dt><dd>notedav &lt;hello@notedav.com&gt;</dd><dt>Subject</dt><dd>Your hosted sync account</dd></dl>
+    <p>Hi Mara, your account is ready.</p>
+    <table><tbody>
+      <tr><th scope="row">Address</th><td>https://<wbr>dav.notedav.com/</td></tr>
+      <tr><th scope="row">Username</th><td>mara</td></tr>
+      <tr><th scope="row">Password</th><td>in a second mail</td></tr>
+    </tbody></table>
+    <p><b>Turn on encryption first</b>, then sync.</p>
+    <p>Fabian</p>
+  </div>
+  <div class="rise"><AppImage name="sync" kind="phone" sizes="(max-width: 760px) 16rem, 19rem" alt="Server Settings in notedav, filled in with the server address dav.notedav.com, the username mara and a password" /></div>
+</section>
+
+<div class="anchor" id="see"></div>
+<section class="sheet see" style="--fill:var(--lilac)">
+  <h2>What I see, and what I&nbsp;don’t.</h2>
+  <div class="large">
+    <h3>What stays yours</h3>
+    <p>Everything you would recognise: titles, text, checklists, colours, folder names. And your passphrase, which never leaves your&nbsp;devices.</p>
+    <p>Make it a long one: from the file e2ee.json on my server, I could try to guess a short&nbsp;one.</p>
+    <p><b>My server refuses notes that aren’t encrypted.</b> In the app, encryption stays your choice, and on your own server too. Hosted accounts only take the encrypted folders. Until you turn encryption on, the app just shows a sync&nbsp;error.</p>
+  </div>
+  <div class="large">
+    <h3>What the files tell me</h3>
+    <ul class="lines">
+      <li>That a file exists, named by a random ID instead of your&nbsp;title</li>
+      <li>How many notes and pictures you&nbsp;have</li>
+      <li>How big each of them is and when it&nbsp;changed</li>
+      <li>A short fingerprint of each picture. Someone who has the same picture could confirm that you have it&nbsp;too.</li>
+    </ul>
+    <h3>What I see because I run the server</h3>
+    <ul class="lines">
+      <li>Your IP address and the time of every&nbsp;sync</li>
+      <li>Your email address and your&nbsp;payments</li>
+    </ul>
+  </div>
+</section>
+
+<div class="anchor" id="plans"></div>
+<section class="sheet plans" style="--fill:var(--pill)">
+  <h2>You pay for help, not for&nbsp;features.</h2>
+  <div class="plan-grid">
+    {plans.map(p => <div class="plan" style={`--card:var(--${p.color})`}>
+      <h3>{p.name}</h3>
+      <p class="price">{p.price} <span>a year</span></p>
+      <p set:html={p.summary} />
+      <ul class="lines">{p.help.map(h => <li set:html={h} />)}</ul>
+      <a class="btn" href="#list" data-plan={p.id}>Choose {p.name}</a>
+    </div>)}
+    <div class="plan" style="--card:var(--ground)">
+      <h3>Your own server</h3>
+      <p class="price">€0 <span>a year</span></p>
+      <p>Any WebDAV server, with as much space as it&nbsp;has.</p>
+      <ul class="lines"><li>The same apps with the same&nbsp;features</li><li>Questions on GitHub, where everyone can find the&nbsp;answers</li></ul>
+      <a class="btn secondary" href={github + '/blob/main/QUICKSTART.md'}>Setup guide</a>
+    </div>
+  </div>
+  <div class="terms">
+    <p><b>Early access prices.</b> They go up when plans open to everyone. Pay before that and you keep yours for as long as you renew. During the pilot, everyone can write to me, Basic&nbsp;included.</p>
+    <p><b>One year ahead.</b> You pay once, and the year ends by itself. I write to you before, and you&nbsp;decide.</p>
+    <p><b>10&nbsp;GB is a lot of notes.</b> Mine, 214 with pictures, take&nbsp;3&nbsp;MB.</p>
+  </div>
+</section>
+
+<div class="anchor" id="who"></div>
+<section class="sheet who large" style="--fill:var(--orange)">
+  <h2>The hardest part of the app is the&nbsp;server.</h2>
+  <div>
+    <p>This is for everyone who would rather not run one. I’m Fabian. I write notedav, for phone and computer, in Bremen, in my evenings, and I’ll keep doing that whether or not you buy a&nbsp;plan.</p>
+    <p><a href="/#free">The apps stay free</a> and complete, and syncing with your own server stays free&nbsp;too.</p>
+  </div>
+  <div>
+    <p><b>What the money is for.</b> The server, the nightly backups and my time: I keep everything patched, answer your mail and work on the&nbsp;app.</p>
+    <p>You pay Dettmer&nbsp;IT, my one-person IT business here in&nbsp;Bremen. It runs the&nbsp;service.</p>
+  </div>
+</section>
+</div>
+
+<section class="plain" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Questions</h2>
+  <div class="faq">{questions.map(([q, a]) => <div><h3>{q}</h3><p set:html={a} /></div>)}</div>
+</section>
+
+<section class="sheet join" id="list" style="--fill:var(--teal)">
+  <div>
+    <h2>Join the early access&nbsp;list.</h2>
+    <div id="early-access">
+      <fieldset><legend>Plan</legend>
+        <label><input type="radio" name="plan" value="basic">Basic, €20</label>
+        <label><input type="radio" name="plan" value="plus">Plus, €45</label>
+        <label><input type="radio" name="plan" value="household">Household, €90</label>
+        <label><input type="radio" name="plan" value="unsure" checked>Not sure yet</label>
+      </fieldset>
+      <fieldset><legend>What do you use today?</legend>
+        <label><input type="radio" name="today" value="own">My own server</label>
+        <label><input type="radio" name="today" value="service">Another service</label>
+        <label><input type="radio" name="today" value="none">No sync</label>
+      </fieldset>
+      <fieldset><legend>Do you live in the EU?</legend>
+        <label><input type="radio" name="eu" value="yes">Yes</label>
+        <label><input type="radio" name="eu" value="no">No</label>
+      </fieldset>
+      <div class="buttons"><a class="btn" id="early-access-mail" href="mailto:hello@notedav.com?subject=Early%20access">Write the mail</a></div>
+      <p class="small"><span>Your mail app opens with your plan filled in. No mail app? </span>Write to <a href="mailto:hello@notedav.com">hello@notedav.com</a> and name your plan.</p>
+    </div>
+  </div>
+  <div class="large">
+    <h3>What happens then</h3>
+    <p>I answer every mail myself, once: you’re on the list. You’ll hear from me when your plan opens, and nothing&nbsp;else.</p>
+    <p>If you don’t book within three months of that invitation, I delete your entry. Want off earlier? One&nbsp;line is&nbsp;enough.</p>
+    <p>Writing costs nothing and commits you to nothing. How I keep and delete your mail: <a href="/privacy#list">privacy</a>.</p>
+  </div>
+</section>
+</main>
+<Fragment slot="scripts"><script type="module" is:inline src={stackJs}></script><script type="module" is:inline src={sealJs}></script><script type="module" is:inline src={earlyAccessJs}></script></Fragment>
+</Base>

@@ -1,0 +1,19 @@
+---
+// A screenshot of the app. The repository only holds the largest one of each, Astro makes the smaller widths.
+// If there is a <name>-dark, it is used in dark mode. `lightOnly` keeps the light one there too.
+import { getImage } from 'astro:assets';
+interface Props { name: string; alt: string; kind: 'phone' | 'window'; sizes: string; lightOnly?: boolean; eager?: boolean }
+const { name, alt, kind, sizes, lightOnly = false, eager = false } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/app/*.webp', { eager: true });
+const source = (n: string) => all[`../assets/app/${n}.webp`]?.default;
+const light = source(name);
+if (!light) throw new Error(`Missing screenshot: ${name}`);
+const widths = (kind === 'phone' ? [240, 360, 480, 640, 800] : [480, 640, 800, 1100, 1400, 1600]).filter(w => w <= light.width);
+const resize = (src: ImageMetadata) => getImage({ src, widths, width: widths.at(-1), format: 'webp', quality: 88 });
+const image = await resize(light);
+const darkSource = !lightOnly && source(name + '-dark');
+const dark = darkSource && await resize(darkSource);
+// Lazy images already know their width ("auto"), the rest is for browsers without it
+const s = eager ? sizes : `auto, ${sizes}`;
+---
+<picture>{dark && <source media="screen and (prefers-color-scheme: dark)" srcset={dark.srcSet.attribute} sizes={s}>}<img class={kind} src={image.src} srcset={image.srcSet.attribute} sizes={s} width={light.width} height={light.height} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={alt}></picture>

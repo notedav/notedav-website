@@ -1,0 +1,67 @@
+---
+import '../styles/site.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+// Link preview from scripts/og.sh. In src/ instead of public/, so a new picture gets a new address (chats remember pictures by address)
+import ogImage from '../assets/og.png';
+
+interface Props {
+  title: string;
+  description: string;
+  /* Path from the root without extension, '' for the home page */
+  path?: string;
+  lang?: 'en' | 'de';
+  /* Own link preview, otherwise the one of the home page */
+  og?: ImageMetadata;
+  ogAlt?: string;
+  /* Legal pages: path of the other language */
+  alternate?: string;
+}
+const { title, description, path = '', lang = 'en', og = ogImage, ogAlt = 'notedav: Notes that stay yours. Free for Android, Windows and Linux.', alternate } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(og.src, Astro.site).href;
+const de = lang === 'de';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{/* The 404 page has no address of its own: no canonical, not in search engines. The X-Robots-Tag keeps previews out (nginx.conf) */}
+{path !== '404' && <link rel="canonical" href={canonical}>}
+{path === '404' && <meta name="robots" content="noindex, nofollow">}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<Font cssVariable="--bricolage" preload />
+<Font cssVariable="--roboto" />
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdf7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15111a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="notedav">
+<meta property="og:locale" content={de ? 'de_DE' : 'en_GB'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{path !== '404' && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={image}>
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content={og.width}>
+<meta property="og:image:height" content={og.height}>
+<meta property="og:image:alt" content={ogAlt}>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+{/* Otherwise Cloudflare rewrites mail addresses and loads a script of its own for that */}
+<!--email_off-->
+<a class="skip" href="#main">{de ? 'Direkt zum Inhalt' : 'Skip to content'}</a>
+<Header lang={lang} alternate={alternate} />
+<slot />
+<Footer lang={lang} />
+<slot name="scripts" />
+<!--/email_off-->
+</body>
+</html>

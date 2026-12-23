@@ -1,0 +1,25 @@
+---
+// One header for all pages, like the overview of the app: the search pill on the left, the purple button on the right. On the phone the same
+// menu is a popover (no script, Esc and a tap outside close it), on wide screens it is open inside the pill.
+// `alternate`: the legal page in the other language.
+import Logo from './Logo.astro';
+import { github } from '../links';
+interface Props { lang?: 'en' | 'de'; alternate?: string }
+const { lang = 'en', alternate } = Astro.props;
+const de = lang === 'de';
+const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+---
+<header class="site-header">
+  <div class="pill">
+    <a class="mark" href="/"><Logo />notedav</a>
+    <nav id="menu" popover aria-label={de ? 'Menü' : 'Menu'}>
+      <a href="/#app">{de ? 'Die App' : 'The app'}</a>
+      <a href="/#sync">Sync</a>
+      <a class="hosted" href="/hosting" lang="en" aria-current={here === '/hosting' ? 'page' : undefined}>Hosted sync</a>
+      <a href={github}>GitHub</a>
+      {alternate && <a href={alternate} lang={de ? 'en' : 'de'} hreflang={de ? 'en' : 'de'}>{de ? 'English' : 'Deutsch'}</a>}
+    </nav>
+    <button class="menu-toggle" type="button" popovertarget="menu" aria-label={de ? 'Menü' : 'Menu'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21M3 16H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="btn get" href="/#get" lang="en">Get notedav</a>
+</header>

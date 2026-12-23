@@ -1,0 +1,22 @@
+---
+// What notedav is on the left, the links next to it. Below that the legal pages, the German ones are binding.
+import Logo from './Logo.astro';
+import { github, desktop, play, fdroid, liberapay, weblate } from '../links';
+const { lang = 'en' } = Astro.props;
+const de = lang === 'de';
+const t = (en: string, d: string) => (de ? d : en);
+const columns: [string, [string, string][]][] = [
+  [t('The app', 'Die App'), [['Google Play', play], ['F-Droid', fdroid], [t('Windows and Linux', 'Windows und Linux'), '/#get'], [t('What’s new', 'Neuerungen'), github + '/releases']]],
+  ['Sync', [['Hosted sync', '/hosting'], [t('Plans', 'Tarife'), '/hosting#plans'], [t('Your own server', 'Eigener Server'), github + '/blob/main/QUICKSTART.md'], [t('Questions', 'Fragen'), '/#questions']]],
+  [t('The project', 'Das Projekt'), [[t('Android code', 'Android-Code'), github], [t('Desktop code', 'Desktop-Code'), desktop], [t('Translate', 'Übersetzen'), weblate], [t('Donate', 'Spenden'), liberapay]]],
+];
+---
+<footer class="site-footer">
+  <div>
+    <a class="mark" href="/"><Logo />notedav</a>
+    <p>{t('Free notes and checklists for Android, Windows and Linux.', 'Freie Notizen und Checklisten für Android, Windows und Linux.')}</p>
+    <p>{de ? 'Früher Simple Notes Sync. Aus\u00a0Bremen, quelloffen unter der AGPL.' : 'Formerly Simple Notes Sync. Made in\u00a0Bremen, open source under the AGPL.'}</p>
+  </div>
+  {columns.map(([title, links], i) => <nav aria-labelledby={`footer-${i}`}><b id={`footer-${i}`}>{title}</b><ul>{links.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></nav>)}
+  <nav class="legal-links" aria-label={t('Legal', 'Rechtliches')}><a href="/imprint" lang="en">Imprint</a><a href="/privacy" lang="en">Privacy</a><a href="/impressum" lang="de">Impressum</a><a href="/datenschutz" lang="de">Datenschutz</a></nav>
+</footer>
