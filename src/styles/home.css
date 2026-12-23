@@ -30,7 +30,8 @@
 .night .stage{position:fixed;inset:var(--header) var(--edge) auto}
 .night .phone{border-color:#4a4350;background:#4a4350}
 /* The light sheet stays light in dark mode, otherwise there would be no change, but it does not glare */
-@media screen and (prefers-color-scheme:dark){.day img{filter:brightness(.82)}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .day img{filter:brightness(.82)}}
+@media screen{:root[data-theme=dark] .day img{filter:brightness(.82)}}
 /* Too low for the stage, or reduced motion: both sheets simply follow each other */
 @media(max-height:560px),(prefers-reduced-motion:reduce),print{
   .pair{--h:min(30rem,(100vw - 2*var(--edge) - 2*var(--inner) - 22rem)/1.67)}
