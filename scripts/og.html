@@ -1,28 +1,51 @@
 <!doctype html>
-<!-- Two link previews: og.html (home page) and og.html?hosting. About 330 px wide in a chat, so nothing below 32 px -->
+<!-- Two link previews: og.html (home page) and og.html?hosting. About 330 px wide in a chat, so nothing that matters below 32 px.
+     Colours, cards and check boxes as on the pages (site.css). Without a frame: chats round the corners themselves -->
 <html lang="en"><head><meta charset="utf-8"><title>og</title>
 <style>
 @font-face{font-family:B;src:url(bricolage.woff2) format("woff2");font-weight:200 800}
-body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:B;color:#17121f;background:#fdf7ff}
-main{display:none;position:absolute;inset:18px;border-radius:44px;overflow:hidden;padding:44px 50px;box-sizing:border-box}
+@font-face{font-family:R;src:url(roboto.woff2) format("woff2");font-weight:100 900}
+body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:B;color:#17121f}
+main{display:none;position:absolute;inset:0;overflow:hidden}
 .home:not(.h) #a,.h #b{display:block}
 #a{background:#cdb4f6}
 #b{background:#8de6cf}
-.m{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:700}
-.m svg{width:56px;height:50px}
-h1{font-size:112px;line-height:.93;letter-spacing:-.025em;font-weight:760;margin:74px 0 0}
-p{font-size:34px;line-height:1.25;margin:34px 0 0;font-weight:560}
-img{position:absolute;border-radius:16px;width:760px;left:640px;top:52px}
-#b h1{font-size:108px;margin-top:54px}
-.k{position:absolute;right:50px;top:60px;width:440px;height:474px;box-sizing:border-box;border-radius:30px;overflow:hidden;background:#17121f;color:#cfc8dc;font:28px/42px ui-monospace,"DejaVu Sans Mono",monospace}
-.k div{background:#f5dbec;color:#17121f;font:500 34px/46px B;padding:26px 32px 24px}
-.k div b{font-size:44px;line-height:62px}
-.k span{display:block;padding:24px 32px;overflow-wrap:anywhere}
+.t{position:absolute;left:64px;top:56px;bottom:56px;display:flex;flex-direction:column}
+.m{display:flex;align-items:center;gap:14px;font-size:44px;font-weight:700}
+.m svg{width:62px;height:55px}
+h1{font-size:122px;line-height:.93;letter-spacing:-.025em;font-weight:760;margin:auto 0 0}
+p{font-size:36px;line-height:1.25;margin:30px 0 0;font-weight:560}
+/* The wall of notes, tilted, running out of the picture on three sides */
+.w{position:absolute;left:606px;top:-58px;display:grid;grid-template-columns:304px 304px;gap:22px;align-items:start;rotate:-5deg}
+.w>div{display:grid;gap:22px}
+.w>div+div{margin-top:-46px}
+.c{border-radius:28px;padding:22px 24px 24px;font:400 29px/42px R;white-space:nowrap}
+.c b{display:block;font:500 34px/46px R}
+.c i{display:block;font-style:normal}
+.c i::before{content:"";display:inline-block;box-sizing:border-box;width:28px;height:28px;border:3.5px solid;border-radius:5px;margin-right:13px;vertical-align:-4px}
+.c .x{opacity:.65;text-decoration:line-through}
+.c .x::before{background:#17121f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.2 5.2L20 6.5' fill='none' stroke='%23fff' stroke-width='4.4'/%3E%3C/svg%3E") center/21px no-repeat}
+#b h1{font-size:114px}
+.k{position:absolute;left:694px;top:58px;width:430px;height:640px;border-radius:36px;overflow:hidden;color:#cfc8dc;font:28px/43px ui-monospace,"DejaVu Sans Mono",monospace;rotate:-3deg}
+.k div{background:#f5dbec;color:#17121f;font:400 33px/50px R;padding:30px 34px 26px;margin-bottom:7px}
+.k div b{display:block;font:500 44px/62px R}
+.k span{display:block;height:400px;background:#17121f;padding:24px 34px;overflow-wrap:anywhere}
+.k u{text-decoration:none;color:#fff;font-weight:700}
+.k em{font-style:normal;background:#ffd966;color:#17121f}
 </style></head><body class="home">
-<main id="a"><div class="m"><svg viewBox="24 28 60 52"><use href="#z"/></svg>notedav</div>
-<h1>Notes<br>that stay<br>yours.</h1><p>Free. Android, Windows, Linux.</p><img src="window.webp" alt=""></main>
-<main id="b"><div class="m"><svg viewBox="24 28 60 52"><g id="z"><path d="M33,45V39A9,9 0,0 1,42 30H65L75,40V46M75,63V69A9,9 0,0 1,66 78H42A9,9 0,0 1,33 69V62" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.6,46H81.4L75,54ZM26.6,62H39.4L33,54Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M45,49H63M45,59H56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g></svg>notedav</div>
-<h1>Your notes.<br>Your key.<br>My server.</h1><p>Hosted sync for notedav</p>
-<div class="k"><div><b>Mara’s birthday</b><br>Pick up the cake at 3<br>Fairy lights<br>Playlist: ask Jonas</div><span>53 4e 43 31 01 3a 1d 9d a9 c6 fd b8 34 f6 95 fe f4 ff 8b 21 25 7d c2 85 49 ef c5</span></div></main>
+<main id="a"><div class="t"><div class="m"><svg viewBox="24 28 60 52"><use href="#z"/></svg>notedav</div>
+<h1>Notes<br>that stay<br>yours.</h1><p>Free. Android, Windows, Linux.</p></div>
+<div class="w"><div>
+<div class="c" style="background:#dcebf4"><b>Weekend</b>Pick up the boat<br>Charcoal<br>Guitar</div>
+<div class="c" style="background:#f4eeb9">Dentist<br>Tuesday 8:30</div>
+<div class="c" style="background:#f2bab8"><b>Mara’s birthday</b><i>Cake</i><i>Fairy lights</i><i class="x">Sign the card</i></div>
+<div class="c" style="background:#ecdccb"><br><br></div></div><div>
+<div class="c" style="background:#ebe6ef"><b>Reading list</b>Time Machine<br>Treasure Island</div>
+<div class="c" style="background:#dcf3c3"><b>Groceries</b><i>Tomatoes</i><i class="x">Basil</i><i>Zucchini</i><i>Bread</i></div>
+<div class="c" style="background:#f4d39b"><b>Copenhagen</b>Rent bikes</div>
+<div class="c" style="background:#ccf3ed"><b>Packing</b><i>Headlamp</i></div></div></div></main>
+<main id="b"><div class="t"><div class="m"><svg viewBox="24 28 60 52"><g id="z"><path d="M33,45V39A9,9 0,0 1,42 30H65L75,40V46M75,63V69A9,9 0,0 1,66 78H42A9,9 0,0 1,33 69V62" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.6,46H81.4L75,54ZM26.6,62H39.4L33,54Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M45,49H63M45,59H56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g></svg>notedav</div>
+<h1>Your notes.<br>Your key.<br>My server.</h1><p>Hosted sync for notedav</p></div>
+<div class="k"><div><b>Mara’s birthday</b>Pick up the cake at 3<br>Fairy lights<br>Playlist: ask Jonas</div><span><u>53 4e 43 31 01</u> <em>3a 1d 9d a9 c6 fd b8 34 f6 95 fe f4</em> ff 8b 21 25 7d c2 85 49 ef c5 0b 91 e2 47 6c d8 13 aa 5f 70 be 26 94 0d e7 38 c1 5a 82 fb</span></div></main>
 <script>if(location.search)document.body.classList.add('h')</script>
 </body></html>

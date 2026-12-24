@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-cp src/assets/fonts/bricolage.woff2 scripts/og.html "$tmp/"; cp src/assets/app/desktop-living.webp "$tmp/window.webp"
+cp src/assets/fonts/{bricolage,roboto}.woff2 scripts/og.html "$tmp/"
 for v in og og-hosting; do
   q=; [ $v = og ] || q='?hosting'
   # Into tmp first: if the browser fails, mv stops here instead of silently keeping the old picture

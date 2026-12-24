@@ -36,8 +36,10 @@ const questions = [
   ['What if you stop?', 'I announce it three months ahead and refund the unused months. Your notes are on your devices&nbsp;anyway.'],
   ['Who can pay?', 'At first only people in the EU, by bank&nbsp;transfer.'],
 ];
+// The path search engines show above the title
+const structuredData = [{ '@type': 'BreadcrumbList', itemListElement: [['notedav', ''], ['Hosted sync', 'hosting']].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href })) }];
 ---
-<Base title="Hosted sync for notedav" description="Encrypted sync for the free notes app notedav without running a server, from €20 a year. Opens once end-to-end encryption is out of beta." path="hosting" og={ogImage} ogAlt="Hosted sync for notedav: Your notes. Your key. My server.">
+<Base title="Hosted sync for notedav · Encrypted, from €20 a year" {structuredData} description="Encrypted sync for the free notes app notedav without running a server, from €20 a year. Opens once end-to-end encryption is out of beta." path="hosting" og={ogImage} ogAlt="Hosted sync for notedav: Your notes. Your key. My server.">
 <main id="main">
 <div class="stack">
 <section class="sheet key" style="--fill:var(--teal)">

@@ -90,7 +90,7 @@ h3{font-size:1.25rem;line-height:1.35;font-weight:700}
 .card ul{display:grid;gap:calc(3*var(--dp))}
 .card ul:has(label){gap:0}
 .card .indented{padding-left:calc(12*var(--dp))}
-.card .bullets li::before{content:"•";margin:0 .6em}
+.card .bullets{list-style:disc;padding-left:1.6em}
 .card label{min-height:max(1.5rem,calc(19.4*var(--dp)));display:flex;align-items:center;gap:calc(5*var(--dp));cursor:pointer}
 .card .time{display:flex;align-items:center;gap:.4em;font-size:calc(11*var(--dp));color:var(--soft);margin-top:calc(7*var(--dp))}
 .card .time .icon{width:1.1em;height:1.1em}
@@ -143,6 +143,11 @@ body:has(.consent:not([hidden])) .site-footer{padding-bottom:14rem}
 .consent .btn{flex:1 1 auto;border:0;padding:.8em 1em;font-size:1rem;cursor:pointer}
 .consent [aria-pressed=true]::before{content:"✓";margin-right:.45em}
 
+/* From page to page the sheets fade, the header stays where it is */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:header}
+}
 /* Pictures and cards rise into place while scrolling, without a script */
 @media(prefers-reduced-motion:no-preference){
   .consent{transition:opacity .35s,translate .45s;@starting-style{opacity:0;translate:0 .75rem}}
@@ -178,6 +183,7 @@ body:has(.consent:not([hidden])) .site-footer{padding-bottom:14rem}
   .pill{padding-left:1.1rem}
   .sheet{border-radius:1.75rem;padding-block:2rem;min-height:0}
   .large,.lede{font-size:1.125rem}
+  .buttons .btn{flex:1 1 auto}
   .plain{padding-top:5rem}
   .faq,.legal{grid-template-columns:1fr}
   .legal{padding-top:2.5rem}

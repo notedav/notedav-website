@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AppImage from '../components/AppImage.astro';
 import Icon from '../components/Icon.astro';
+import ogImage from '../assets/og.png';
 import { getImage } from 'astro:assets';
 import { sealNote } from '../sealed';
 import { github, desktop, play, fdroid, izzy, aur, liberapay, weblate } from '../links';
@@ -46,14 +47,18 @@ const downloads: [string, string, [string, string, string, boolean?][]][] = [
   ['Sync', 'Only if you want it', [['Hosted sync', '/hosting', 'I run the server. Join the early access list.', true], ['Your own server', github + '/blob/main/QUICKSTART.md', 'The setup guide on GitHub. Free.']]],
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'notedav', alternateName: ['Simple Notes Sync', 'Simple Notes'],
-  applicationCategory: 'ProductivityApplication', operatingSystem: 'Android 7.0+, Windows, Linux', url: Astro.site!.href, downloadUrl: play,
-  license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, sameAs: [github, desktop],
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-};
+const description = 'Free notes and checklists, formerly Simple Notes Sync. They work offline and without an account, and sync with your own server or hosted by me.';
+const url = Astro.site!.href;
+// WebSite is where search engines take the name of the site from
+const structuredData = [
+  { '@type': 'WebSite', '@id': url + '#website', name: 'notedav', alternateName: 'notedav.com', url, inLanguage: 'en' },
+  { '@type': 'SoftwareApplication', '@id': url + '#app', name: 'notedav', alternateName: ['Simple Notes Sync', 'Simple Notes Desktop'], description, url,
+    image: new URL(ogImage.src, url).href, applicationCategory: 'ProductivityApplication', operatingSystem: 'Android 7.0+, Windows, Linux', downloadUrl: [play, desktop + '/releases/latest'],
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, sameAs: [github, desktop, play, fdroid],
+    author: { '@type': 'Person', name: 'Fabian Dettmer' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+];
 ---
-<Base title="notedav · Free notes for Android, Windows and Linux" description="Free notes and checklists, formerly Simple Notes Sync. They work offline and without an account, and sync with your own server or hosted by me.">
+<Base title="notedav · Free open-source notes for Android, Windows, Linux" {description} {structuredData}>
 <main id="main">
 <div class="stack">
 <section class="sheet hero" style="--fill:var(--lilac)">
@@ -199,5 +204,5 @@ const structuredData = {
   <div class="downloads">{downloads.map(([title, note, links]) => <div><h3>{title} <small>{note}</small></h3><ul>{links.map(([name, href, text, hosted]) => <li class:list={{ hosted }}><a href={href}>{name}</a>{text}</li>)}</ul></div>)}</div>
 </section>
 </main>
-<Fragment slot="scripts"><script type="module" is:inline src={stackJs}></script><script type="module" is:inline src={groceriesJs}></script><script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} /></Fragment>
+<Fragment slot="scripts"><script type="module" is:inline src={stackJs}></script><script type="module" is:inline src={groceriesJs}></script></Fragment>
 </Base>

@@ -2,11 +2,23 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found · notedav" description="This page does not exist." path="404">
-<main id="main" class="legal">
-  <h1>Nothing here.</h1>
+<main id="main">
+<section class="sheet lost" style="--fill:var(--lilac)">
   <div>
-  <p>Not even an encrypted file. The address may be old or mistyped.</p>
-  <p><a href="/">Back to notedav</a></p>
+    <h1>Nothing here.</h1>
+    <p class="lede">Not even an encrypted file. The address may be old or&nbsp;mistyped.</p>
+    <div class="buttons"><a class="btn" href="/">Back to notedav</a><a class="btn secondary" href="/#get">Downloads</a></div>
   </div>
+  <div class="card" data-ui role="group" aria-label="A checklist for finding the page" style="--card:var(--note-yellow)">
+    <p class="title">Find the page</p>
+    <ul>{[['Open the address', true], ['Look for typos'], ['Start again from the home page']].map(([text, checked]) => <li><label><input class="check" type="checkbox" checked={!!checked}><span>{text}</span></label></li>)}</ul>
+  </div>
+</section>
 </main>
 </Base>
+<style>
+.lost{grid-template-columns:1fr auto;gap:2rem 4rem;align-items:center}
+.lost .lede{margin:1.5rem 0 1.6rem}
+.lost .card{--dp:.115rem;rotate:3deg;margin-right:2rem}
+@media(max-width:900px){.lost{grid-template-columns:1fr}.lost .card{margin:1rem 0 0;justify-self:start}}
+</style>

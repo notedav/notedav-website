@@ -58,6 +58,12 @@ for f in dist/*.html; do
   og=$(grep -oE 'property="og:image" content="https?://[^/"]+/[^"]+' "$f" | sed -E 's#.*://[^/]+/##')
   [ -n "$og" ] && [ -f "dist/$og" ] || fail "link preview is missing in $f (${og:-no og:image})"
 done
+# Search engines: the data about the app can be read, and the legal pages name each other as translations
+node -e "
+const a=require('assert'),r=f=>require('fs').readFileSync('dist/'+f,'utf8'),d=f=>JSON.parse(r(f).match(/<script type=.application\/ld\+json.>(.+?)<\/script>/)[1])['@graph'].map(x=>x['@type']);
+a.deepEqual(d('index.html'),['WebSite','SoftwareApplication']);a.deepEqual(d('hosting.html'),['BreadcrumbList']);
+for(const [en,de] of [['imprint','impressum'],['privacy','datenschutz']])for(const f of [en,de])for(const [l,p] of [['en',en],['de',de]])a.match(r(f+'.html'),new RegExp('hreflang=\"'+l+'\" href=\"https://[^/\"]+/'+p+'\"'));
+" || fail "structured data or hreflang is wrong"
 grep -ohE '<meta name="description" content="[^"]{161,}"' dist/*.html && fail "description is longer than 160 characters"
 # No dashes between words in the text
 grep -l ' — \| – ' dist/*.html && fail "dash in the text"
