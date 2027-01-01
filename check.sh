@@ -31,7 +31,7 @@ done
 [ "$(ls dist/_astro/fonts/*.woff2 | wc -l)" = 2 ] || fail "fonts are missing in dist/_astro/fonts"
 grep -q 'rel="preload" href="/_astro/fonts/' dist/index.html || fail "font is not preloaded"
 # The home page belongs to the app: "free", the old name, the way to the list, and a single price in the teal section (plans only on /hosting)
-for t in 'Free notes and checklists' 'stay&nbsp;free\|stay free' 'Android, Windows and Linux' 'Formerly Simple Notes Sync' '_astro/desktop-living' 'href="/hosting#list"'; do grep -q "$t" dist/index.html || fail "home page lacks: $t"; done
+for t in 'Free notes and checklists' 'stay&nbsp;free\|stay free' 'Android, Windows and Linux' '<b>Formerly Simple Notes Sync' '_astro/desktop-living' 'href="/hosting#list"'; do grep -q "$t" dist/index.html || fail "home page lacks: $t"; done
 [ "$(grep -o '€' dist/index.html | wc -l)" = 1 ] && grep -q 'From €20 a year' dist/index.html && grep -q 'from €20' dist/hosting.html || fail "home page needs exactly one price, the same as on /hosting"
 # People still search for the old name: it is in the title and in a heading
 grep -q '<title>notedav (Simple Notes Sync)' dist/index.html && grep -q '<h3 id="name">[^<]*Simple Notes Sync' dist/index.html || fail "the old name is missing in the title or the heading"

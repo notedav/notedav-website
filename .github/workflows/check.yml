@@ -1,0 +1,19 @@
+name: Check
+
+# Builds the image the way the server does, check.sh runs inside.
+# Needs no secrets, so it also works for Dependabot and for forks.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg IMPRINT_ADDRESS='Example Street 1|12345 Example City' --build-arg IMPRINT_PHONE='+49 000 000000' .
